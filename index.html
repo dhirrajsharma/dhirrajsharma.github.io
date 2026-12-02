@@ -1,87 +1,685 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dheeraj Kumar Sharma | VLSI & Embedded Systems Engineer</title>
-  <meta name="description" content="Portfolio of Dheeraj Kumar Sharma — M.Tech in VLSI and Embedded Systems at IIIT Guwahati. Analog/Mixed-Signal IC Design, Digital VLSI, FPGA, and Embedded Firmware." />
-  
-  <!-- Tailwind CSS via CDN (Zero build step required for GitHub Pages) -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  
-  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <meta name="description" content="Engineering portfolio of Dheeraj Kumar Sharma — M.Tech in VLSI & Embedded Systems at IIIT Guwahati. Specializing in Analog/Mixed-Signal IC Design, 9-bit SAR ADC, Digital VLSI, and Embedded Firmware." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-
-  <!-- Tailwind Configuration -->
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          },
-          colors: {
-            slate: {
-              850: '#172033',
-              925: '#0c1220',
-            }
-          }
-        }
-      }
-    }
-  </script>
-
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    /* Subtle IEEE/Blueprint Technical Grid Background */
-    .bg-tech-grid {
-      background-size: 32px 32px;
-      background-image: 
-        linear-gradient(to right, rgba(100, 116, 139, 0.08) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(100, 116, 139, 0.08) 1px, transparent 1px);
-    }
-    .dark .bg-tech-grid {
-      background-image: 
-        linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+    :root {
+      --bg: #ffffff;
+      --bg-alt: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --border-strong: #0f172a;
+      --accent: #0f172a;
+      --accent-fg: #ffffff;
+      --badge-bg: #f1f5f9;
+      --grid-color: rgba(15, 23, 42, 0.05);
+      --shadow: 4px 4px 0px #0f172a;
+      --shadow-sm: 2px 2px 0px #0f172a;
     }
 
-    /* Custom subtle scrollbar */
-    ::-webkit-scrollbar {
+    [data-theme="dark"] {
+      --bg: #090d16;
+      --bg-alt: #0f1623;
+      --surface: #131c2e;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #27354f;
+      --border-strong: #e2e8f0;
+      --accent: #38bdf8;
+      --accent-fg: #090d16;
+      --badge-bg: #1e293b;
+      --grid-color: rgba(226, 232, 240, 0.04);
+      --shadow: 4px 4px 0px #38bdf8;
+      --shadow-sm: 2px 2px 0px #38bdf8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    body {
+      background-image: 
+        linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
+      background-size: 32px 32px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--bg);
+      border-bottom: 2px solid var(--border-strong);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-tag {
+      background: var(--text);
+      color: var(--bg);
+      padding: 0.15rem 0.45rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.55rem 1rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      border: 2px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .btn:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-fg);
+      border-color: var(--border-strong);
+    }
+
+    .icon-btn {
+      padding: 0.45rem 0.65rem;
+      font-size: 0.8rem;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 4.5rem 0 3.5rem;
+      border-bottom: 2px solid var(--border-strong);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .doc-id {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.25rem 0.6rem;
+      border: 1.5px solid var(--border-strong);
+      background: var(--badge-bg);
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4vw, 3.15rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-subtitle {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-bio {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      max-width: 62ch;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .quick-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .quick-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      border-bottom: 1px dashed var(--border-strong);
+      padding-bottom: 2px;
+    }
+
+    .quick-links a:hover {
+      color: var(--text);
+    }
+
+    /* Schematic Spec Card */
+    .spec-box {
+      background: var(--surface);
+      border: 2px solid var(--border-strong);
+      box-shadow: var(--shadow);
+      padding: 1.35rem;
+    }
+
+    .spec-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid var(--border-strong);
+      padding-bottom: 0.65rem;
+      margin-bottom: 1rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .status-dot {
+      display: inline-block;
       width: 8px;
       height: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: transparent;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #94a3b8;
-      border-radius: 4px;
-    }
-    .dark ::-webkit-scrollbar-thumb {
-      background: #334155;
+      background: #16a34a;
+      border-radius: 50%;
+      margin-right: 0.35rem;
     }
 
-    /* Print styles for Resume Modal */
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+
+    .spec-table td {
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    .spec-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .spec-key {
+      font-weight: 700;
+      width: 38%;
+      color: var(--text-muted);
+    }
+
+    .spec-val {
+      font-weight: 600;
+    }
+
+    /* Section Headers */
+    section {
+      padding: 4rem 0;
+      border-bottom: 2px solid var(--border-strong);
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .section-num {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    .section-title {
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    /* Filter Tabs */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .filter-btn {
+      padding: 0.4rem 0.85rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--text);
+      color: var(--bg);
+    }
+
+    /* Projects Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 2px solid var(--border-strong);
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .project-card:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: var(--shadow);
+    }
+
+    .project-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .domain-pill {
+      padding: 0.18rem 0.5rem;
+      border: 1px solid var(--border-strong);
+      background: var(--badge-bg);
+      color: var(--text);
+    }
+
+    .project-card h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      line-height: 1.3;
+      margin-bottom: 0.65rem;
+    }
+
+    .project-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.5rem;
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      padding: 0.65rem;
+      margin-bottom: 1rem;
+      font-size: 0.75rem;
+    }
+
+    .metric-item strong {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text);
+    }
+
+    .metric-item span {
+      color: var(--text-muted);
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.2rem 0.5rem;
+      background: var(--badge-bg);
+      border: 1px solid var(--border);
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    /* Technical Skills Matrix */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .skill-box {
+      background: var(--surface);
+      border: 2px solid var(--border-strong);
+      padding: 1.25rem;
+    }
+
+    .skill-box h3 {
+      font-size: 0.92rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      padding-bottom: 0.6rem;
+      margin-bottom: 0.85rem;
+      border-bottom: 2px solid var(--border-strong);
+    }
+
+    .skill-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .skill-chip {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.28rem 0.6rem;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-alt);
+    }
+
+    /* Experience & Education Timeline */
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .timeline-col h3 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--border-strong);
+    }
+
+    .timeline-item {
+      background: var(--surface);
+      border: 2px solid var(--border-strong);
+      padding: 1.25rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .timeline-date {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 0.3rem;
+    }
+
+    .timeline-role {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 0.2rem;
+    }
+
+    .timeline-org {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .timeline-list {
+      padding-left: 1.15rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .timeline-list li {
+      margin-bottom: 0.4rem;
+    }
+
+    /* Contact Section */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 2rem;
+    }
+
+    .contact-card {
+      background: var(--surface);
+      border: 2px solid var(--border-strong);
+      padding: 1.5rem;
+    }
+
+    .contact-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.88rem;
+    }
+
+    .contact-row:last-child {
+      border-bottom: none;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 0.35rem;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.65rem 0.8rem;
+      font-family: inherit;
+      font-size: 0.9rem;
+      border: 2px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 13, 22, 0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border: 2px solid var(--border-strong);
+      box-shadow: var(--shadow);
+      max-width: 720px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 1.75rem;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid var(--border-strong);
+      margin-bottom: 1.25rem;
+    }
+
+    .modal-body h4 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      margin: 1.1rem 0 0.45rem;
+    }
+
+    .modal-body ul {
+      padding-left: 1.25rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .modal-body li {
+      margin-bottom: 0.4rem;
+    }
+
+    /* Footer */
+    footer {
+      padding: 2.25rem 0;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      .hero-grid,
+      .timeline-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+
+    /* Print Styles for Resume Modal */
     @media print {
       body * {
         visibility: hidden;
       }
-      #resume-printable, #resume-printable * {
+      #resumeModal, #resumeModal * {
         visibility: visible;
       }
-      #resume-printable {
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 100%;
-        box-shadow: none !important;
-        border: none !important;
-        background: white !important;
-        color: black !important;
+      #resumeModal {
+        position: fixed;
+        inset: 0;
+        background: #fff;
+        color: #000;
+        padding: 0;
+      }
+      #resumeModal .modal {
+        box-shadow: none;
+        border: none;
+        max-height: none;
+        max-width: 100%;
       }
       .no-print {
         display: none !important;
@@ -89,1084 +687,802 @@
     }
   </style>
 </head>
+<body>
 
-<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-slate-900 selection:text-white dark:selection:bg-sky-500 dark:selection:text-slate-950 transition-colors duration-200 bg-tech-grid">
-
-  <!-- Toast Notification Banner (Replaces alert()) -->
-  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
-
-  <!-- Sticky Navigation Bar -->
-  <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-white/85 dark:bg-slate-950/85 border-b border-slate-200 dark:border-slate-800">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      <!-- Brand / Monogram -->
-      <a href="#" class="flex items-center gap-3 group">
-        <div class="w-9 h-9 rounded-lg bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 flex items-center justify-center font-mono font-semibold text-sm tracking-tighter shadow-sm group-hover:scale-105 transition-transform">
-          DKS
-        </div>
-        <div class="hidden sm:block">
-          <span class="font-semibold text-sm tracking-tight block leading-none">Dheeraj Kumar Sharma</span>
-          <span class="font-mono text-[11px] text-slate-500 dark:text-slate-400">VLSI &amp; EMBEDDED SYSTEMS</span>
-        </div>
+  <!-- Top Navigation -->
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-tag mono">DKS // VLSI</span>
+        <span>Dheeraj Kumar Sharma</span>
       </a>
-
-      <!-- Desktop Navigation Links -->
-      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-300">
-        <a href="#projects" class="hover:text-slate-950 dark:hover:text-white transition-colors">Projects</a>
-        <a href="#skills" class="hover:text-slate-950 dark:hover:text-white transition-colors">Technical Skills</a>
-        <a href="#experience" class="hover:text-slate-950 dark:hover:text-white transition-colors">Experience &amp; Education</a>
-        <a href="#contact" class="hover:text-slate-950 dark:hover:text-white transition-colors">Contact</a>
+      <nav class="nav-links">
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience &amp; Education</a>
+        <a href="#contact">Contact</a>
       </nav>
-
-      <!-- Right Controls: Resume Button, Theme Toggle, Mobile Menu -->
-      <div class="flex items-center gap-2 sm:gap-3">
-        <button onclick="openResumeModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-medium border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
-          <span>Resume</span>
-        </button>
-
-        <!-- Theme Toggle Button -->
-        <button id="theme-toggle" aria-label="Toggle Dark Mode" class="p-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-100/70 dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 transition-colors">
-          <!-- Sun Icon (shown in dark mode) -->
-          <svg id="icon-sun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
-          <!-- Moon Icon (shown in light mode) -->
-          <svg id="icon-moon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
-        </button>
-
-        <!-- Mobile Menu Button -->
-        <button id="mobile-menu-btn" aria-label="Open Navigation Menu" class="md:hidden p-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
-        </button>
+      <div class="nav-actions">
+        <button class="btn icon-btn mono" id="themeToggle" title="Toggle Dark/Light Mode">DARK</button>
+        <button class="btn btn-primary" id="openResumeBtn">Resume / CV</button>
       </div>
-    </div>
-
-    <!-- Mobile Dropdown Navigation -->
-    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 py-4 space-y-2">
-      <a href="#projects" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-900">Projects</a>
-      <a href="#skills" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-900">Technical Skills</a>
-      <a href="#experience" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-900">Experience &amp; Education</a>
-      <a href="#contact" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-900">Contact</a>
     </div>
   </header>
 
-  <!-- Main Content -->
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-
-    <!-- 1. HERO SECTION -->
-    <section class="py-16 sm:py-24 border-b border-slate-200 dark:border-slate-800">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-        <div class="lg:col-span-8 space-y-6">
-          <!-- Status Badge -->
-          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs">
-            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-            <span class="font-mono text-xs text-slate-700 dark:text-slate-300">M.Tech VLSI &amp; Embedded Systems @ IIIT Guwahati (2025–2027)</span>
-          </div>
-
-          <!-- Name & Headline -->
-          <div class="space-y-3">
-            <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-slate-950 dark:text-white leading-tight">
-              Dheeraj Kumar Sharma
-            </h1>
-            <p class="text-lg sm:text-xl font-medium text-slate-700 dark:text-slate-300">
-              Analog/Mixed-Signal IC Design, Digital VLSI &amp; Embedded Systems Engineer
-            </p>
-          </div>
-
-          <!-- Concise Bio -->
-          <p class="text-base text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl">
-            Postgraduate researcher at <strong class="font-semibold text-slate-900 dark:text-slate-200">Indian Institute of Information Technology (IIIT) Guwahati</strong> specializing in transistor-level CMOS data converters, mixed-signal front-ends, and RTL/FPGA architectures. Previously engineered production firmware and industrial communication stacks for 3.3&nbsp;kW–22&nbsp;kW EV chargers as an <strong class="font-semibold text-slate-900 dark:text-slate-200">Embedded Firmware Engineer at WAM Electronics Pvt. Ltd.</strong>
-          </p>
-
-          <!-- Primary Action Buttons -->
-          <div class="flex flex-wrap items-center gap-3 pt-2">
-            <a href="#projects" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-950 font-medium text-sm shadow-sm hover:bg-slate-800 dark:hover:bg-slate-200 transition-colors">
-              <span>View Projects</span>
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
-            </a>
-            <a href="#skills" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 font-medium text-sm hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-              <span>Technical Skills</span>
-            </a>
-            <button onclick="openResumeModal()" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-slate-100 dark:bg-slate-800/80 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-medium text-sm hover:bg-slate-200/70 dark:hover:bg-slate-800 transition-colors">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
-              <span>Preview Resume</span>
-            </button>
-          </div>
-
-          <!-- Quick Social / Contact Strip -->
-          <div class="pt-4 flex flex-wrap items-center gap-5 text-sm text-slate-600 dark:text-slate-400 font-mono">
-            <a href="https://github.com/dhirrajsharma" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-slate-950 dark:hover:text-white transition-colors">
-              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path></svg>
-              <span>github.com/dhirrajsharma</span>
-            </a>
-            <span class="text-slate-300 dark:text-slate-700">|</span>
-            <a href="https://www.linkedin.com/in/dhirrajsharma" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-slate-950 dark:hover:text-white transition-colors">
-              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path></svg>
-              <span>linkedin.com/in/dhirrajsharma</span>
-            </a>
-            <span class="text-slate-300 dark:text-slate-700">|</span>
-            <button onclick="copyText('dheerajsharma2422@gmail.com', 'Email address copied to clipboard')" class="inline-flex items-center gap-1.5 hover:text-slate-950 dark:hover:text-white transition-colors cursor-pointer">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
-              <span>dheerajsharma2422@gmail.com</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Right Side: Technical Specification Summary Card (IEEE Datasheet Style) -->
-        <div class="lg:col-span-4">
-          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-5">
-            <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
-              <span class="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Engineer Profile // Spec</span>
-              <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">REV 2026.1</span>
-            </div>
-
-            <div class="space-y-3.5 text-sm">
-              <div class="flex justify-between items-baseline gap-4">
-                <span class="font-mono text-xs text-slate-500 dark:text-slate-400">CURRENT ROLE</span>
-                <span class="font-medium text-right">M.Tech Researcher (VLSI)</span>
-              </div>
-              <div class="flex justify-between items-baseline gap-4">
-                <span class="font-mono text-xs text-slate-500 dark:text-slate-400">INSTITUTION</span>
-                <span class="font-medium text-right">IIIT Guwahati</span>
-              </div>
-              <div class="flex justify-between items-baseline gap-4">
-                <span class="font-mono text-xs text-slate-500 dark:text-slate-400">PRIOR EXP.</span>
-                <span class="font-medium text-right">1+ Yr Embedded Firmware</span>
-              </div>
-              <div class="flex justify-between items-baseline gap-4">
-                <span class="font-mono text-xs text-slate-500 dark:text-slate-400">TECH NODES</span>
-                <span class="font-mono text-xs font-medium text-right">180 nm CMOS / Artix-7</span>
-              </div>
-              <div class="flex justify-between items-baseline gap-4">
-                <span class="font-mono text-xs text-slate-500 dark:text-slate-400">PRIMARY EDA</span>
-                <span class="font-mono text-xs font-medium text-right">Cadence Virtuoso / Vivado</span>
-              </div>
-            </div>
-
-            <!-- Decorative Mixed-Signal Waveform SVG -->
-            <div class="pt-2 border-t border-slate-100 dark:border-slate-800">
-              <div class="flex items-center justify-between text-[10px] font-mono text-slate-400 mb-1.5">
-                <span>S/H CLOCK &amp; SAR QUANTIZATION</span>
-                <span>100 MS/s</span>
-              </div>
-              <svg class="w-full h-12 text-slate-800 dark:text-sky-400" viewBox="0 0 280 48" fill="none">
-                <!-- Grid lines -->
-                <line x1="0" y1="24" x2="280" y2="24" stroke="currentColor" stroke-opacity="0.15" stroke-dasharray="3 3"/>
-                <!-- Digital Clock Pulse -->
-                <path d="M0 14 H20 V4 H45 V14 H70 V4 H95 V14 H120 V4 H145 V14 H170 V4 H195 V14 H220 V4 H245 V14 H280" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.2"/>
-                <!-- Sample-and-Hold Staircase / Analog Envelope -->
-                <path d="M0 36 H20 V28 H45 V20 H70 V18 H95 V24 H120 V34 H145 V42 H170 V40 H195 V30 H220 V22 H245 V26 H280" stroke="currentColor" stroke-width="1.8"/>
-              </svg>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. FEATURED PROJECTS SECTION -->
-    <section id="projects" class="py-16 sm:py-20 border-b border-slate-200 dark:border-slate-800">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+  <main>
+    <!-- Hero / Datasheet Overview -->
+    <section class="hero">
+      <div class="container hero-grid">
         <div>
-          <span class="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">01 // Hardware &amp; Silicon Portfolio</span>
-          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1">Featured Engineering Projects</h2>
-          <p class="text-sm text-slate-600 dark:text-slate-400 mt-2 max-w-xl">
-            Click any project card to inspect circuit architecture, block-level specifications, simulation metrics, and EDA/firmware toolchains.
+          <span class="doc-id mono">DATASHEET REV 2026.12 // M.TECH VLSI &amp; EMBEDDED SYSTEMS</span>
+          <h1>Dheeraj Kumar Sharma</h1>
+          <p class="hero-subtitle">Analog &amp; Mixed-Signal IC Design • Digital VLSI • Embedded Firmware</p>
+          <p class="hero-bio">
+            Postgraduate M.Tech scholar in VLSI and Embedded Systems at <strong>IIIT Guwahati</strong> with industrial R&amp;D experience as an Embedded Firmware Engineer. Experienced in 180 nm CMOS mixed-signal design in Cadence Virtuoso, 9-bit SAR ADC architectures, Verilog/FPGA prototyping, and deterministic production firmware for STM32, ESP32, and ATmega32 platforms.
           </p>
-        </div>
-
-        <!-- Category Filter Tabs -->
-        <div id="project-filters" class="flex flex-wrap gap-2" role="tablist" aria-label="Filter projects by domain">
-          <button data-filter="all" class="filter-btn active px-3.5 py-2 rounded-lg text-xs font-mono font-medium bg-slate-900 text-white dark:bg-white dark:text-slate-950 transition-colors">
-            All (7)
-          </button>
-          <button data-filter="analog" class="filter-btn px-3.5 py-2 rounded-lg text-xs font-mono font-medium bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-            Analog &amp; Mixed-Signal IC
-          </button>
-          <button data-filter="digital" class="filter-btn px-3.5 py-2 rounded-lg text-xs font-mono font-medium bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-            Digital VLSI &amp; FPGA
-          </button>
-          <button data-filter="embedded" class="filter-btn px-3.5 py-2 rounded-lg text-xs font-mono font-medium bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-            Embedded Systems
-          </button>
-        </div>
-      </div>
-
-      <!-- Projects Grid -->
-      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <!-- Populated dynamically via JS for clean filtering and modal linking -->
-      </div>
-    </section>
-
-    <!-- 3. TECHNICAL SKILLS MATRIX -->
-    <section id="skills" class="py-16 sm:py-20 border-b border-slate-200 dark:border-slate-800">
-      <div class="mb-10">
-        <span class="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">02 // Capabilities &amp; Stack</span>
-        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1">Technical Skills Matrix</h2>
-        <p class="text-sm text-slate-600 dark:text-slate-400 mt-2 max-w-2xl">
-          Full-stack hardware engineering proficiency spanning custom transistor-level IC design, RTL synthesis, FPGA prototyping, and deterministic embedded C firmware.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- Category 1: EDA & IC Design -->
-        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-xs">
-          <div class="flex items-center gap-3 mb-4">
-            <div class="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-800 dark:text-slate-200">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"></path></svg>
-            </div>
-            <h3 class="font-semibold text-base">EDA &amp; IC Design</h3>
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary">Explore Engineering Projects</a>
+            <a href="#contact" class="btn">Get in Touch</a>
           </div>
-          <div class="flex flex-wrap gap-2">
-            <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700">Cadence Virtuoso</span>
-            <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700">Spectre</span>
-            <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700">Cadence SKILL</span>
-            <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700">Xilinx Vivado</span>
-            <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700">MATLAB</span>
+          <div class="quick-links mono">
+            <a href="https://github.com/dhirrajsharma" target="_blank" rel="noopener">GitHub /dhirrajsharma ↗</a>
+            <a href="https://www.linkedin.com/in/dhirrajsharma" target="_blank" rel="noopener">LinkedIn /in/dhirrajsharma ↗</a>
+            <a href="mailto:dheerajsharma2422@gmail.com">dheerajsharma2422@gmail.com</a>
           </div>
         </div>
 
-        <!-- Category 2: HDLs & Languages -->
-        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-xs">
-          <div class="flex items-center gap-3 mb-4">
-            <div class="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-800 dark:text-slate-200">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
-            </div>
-            <h3 class="font-semibold text-base">HDLs &amp; Languages</h3>
+        <!-- Hardware Spec Summary Card -->
+        <aside class="spec-box">
+          <div class="spec-header mono">
+            <span>ENGINEER SPECIFICATION</span>
+            <span><i class="status-dot"></i>OPEN TO ROLES</span>
           </div>
-          <div class="flex flex-wrap gap-2">
-            <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700">Verilog HDL</span>
-            <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700">SystemVerilog</span>
-            <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700">Embedded C</span>
-            <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700">C++</span>
-            <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700">Python</span>
-            <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700">LaTeX</span>
-          </div>
-        </div>
-
-        <!-- Category 3: Microcontrollers & Hardware -->
-        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-xs">
-          <div class="flex items-center gap-3 mb-4">
-            <div class="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-800 dark:text-slate-200">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"></path></svg>
-            </div>
-            <h3 class="font-semibold text-base">MCUs &amp; FPGA Hardware</h3>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700">STM32 (ARM Cortex-M)</span>
-            <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700">ESP32</span>
-            <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700">ATmega32</span>
-            <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700">Digilent Basys 3 FPGA</span>
-          </div>
-        </div>
-
-        <!-- Category 4: Protocols & Interfaces -->
-        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-xs">
-          <div class="flex items-center gap-3 mb-4">
-            <div class="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-800 dark:text-slate-200">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"></path></svg>
-            </div>
-            <h3 class="font-semibold text-base">Protocols &amp; Interfaces</h3>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700">UART</span>
-            <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700">SPI</span>
-            <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700">I2C</span>
-            <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700">Modbus (RS-485)</span>
-            <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700">RF (nRF24L01)</span>
-            <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700">MQTT(S)</span>
-            <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700">HTTP(S) / FTP(S)</span>
-          </div>
-        </div>
-
-        <!-- Category 5: Domain Expertise (Spans 2 columns on lg) -->
-        <div class="md:col-span-2 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-xs">
-          <div class="flex items-center gap-3 mb-4">
-            <div class="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-800 dark:text-slate-200">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
-            </div>
-            <h3 class="font-semibold text-base">Domain Expertise</h3>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
-            <div class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-850 border border-slate-100 dark:border-slate-800">
-              <span class="font-mono text-xs font-bold text-slate-400 mt-0.5">01</span>
-              <div>
-                <p class="font-medium text-slate-900 dark:text-slate-100">Analog &amp; Mixed-Signal IC Design</p>
-                <p class="text-xs text-slate-500 dark:text-slate-400">Op-amps, comparators, relaxation oscillators, clock gen</p>
-              </div>
-            </div>
-            <div class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-850 border border-slate-100 dark:border-slate-800">
-              <span class="font-mono text-xs font-bold text-slate-400 mt-0.5">02</span>
-              <div>
-                <p class="font-medium text-slate-900 dark:text-slate-100">Data Converters (SAR &amp; Pipelined ADCs)</p>
-                <p class="text-xs text-slate-500 dark:text-slate-400">High-speed S/H front-ends, CDACs, R-2R &amp; SAR logic</p>
-              </div>
-            </div>
-            <div class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-850 border border-slate-100 dark:border-slate-800">
-              <span class="font-mono text-xs font-bold text-slate-400 mt-0.5">03</span>
-              <div>
-                <p class="font-medium text-slate-900 dark:text-slate-100">Digital VLSI &amp; DFT</p>
-                <p class="text-xs text-slate-500 dark:text-slate-400">RTL design, Scan chain insertion, ATPG fundamentals</p>
-              </div>
-            </div>
-            <div class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-850 border border-slate-100 dark:border-slate-800">
-              <span class="font-mono text-xs font-bold text-slate-400 mt-0.5">04</span>
-              <div>
-                <p class="font-medium text-slate-900 dark:text-slate-100">Bare-Metal &amp; RTOS Firmware</p>
-                <p class="text-xs text-slate-500 dark:text-slate-400">EVSE power control, industrial RS-485 &amp; secure IoT</p>
-              </div>
-            </div>
-          </div>
-        </div>
+          <table class="spec-table">
+            <tr>
+              <td class="spec-key mono">INSTITUTION</td>
+              <td class="spec-val">IIIT Guwahati (M.Tech, 2025–2027)</td>
+            </tr>
+            <tr>
+              <td class="spec-key mono">THESIS FOCUS</td>
+              <td class="spec-val">9-Bit S/H &amp; SAR ADC (180 nm CMOS)</td>
+            </tr>
+            <tr>
+              <td class="spec-key mono">PRIOR ROLE</td>
+              <td class="spec-val">Embedded Firmware Eng., WAM Electronics</td>
+            </tr>
+            <tr>
+              <td class="spec-key mono">EDA &amp; HDL</td>
+              <td class="spec-val">Cadence Virtuoso, Spectre, SKILL, Vivado, Verilog/SV</td>
+            </tr>
+            <tr>
+              <td class="spec-key mono">MCUs &amp; BUSES</td>
+              <td class="spec-val">STM32, ESP32, ATmega32, RS-485 Modbus, SPI, I2C, UART, MQTT</td>
+            </tr>
+            <tr>
+              <td class="spec-key mono">TARGET ROLES</td>
+              <td class="spec-val">Analog/Mixed-Signal, Digital Design/DFT, Embedded Systems</td>
+            </tr>
+          </table>
+        </aside>
       </div>
     </section>
 
-    <!-- 4. EXPERIENCE & EDUCATION TIMELINE -->
-    <section id="experience" class="py-16 sm:py-20 border-b border-slate-200 dark:border-slate-800">
-      <div class="mb-10">
-        <span class="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">03 // Background &amp; Credentials</span>
-        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1">Experience &amp; Education</h2>
-      </div>
-
-      <div class="relative border-l-2 border-slate-200 dark:border-slate-800 ml-3 sm:ml-4 space-y-10">
-        
-        <!-- Item 1: M.Tech IIIT Guwahati -->
-        <div class="relative pl-8 sm:pl-10">
-          <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-slate-900 dark:bg-sky-400 ring-4 ring-slate-50 dark:ring-slate-950"></span>
-          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-xs">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <span class="inline-flex items-center px-2.5 py-0.5 rounded font-mono text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">
-                EDUCATION // POSTGRADUATE
-              </span>
-              <span class="font-mono text-xs font-medium text-slate-500 dark:text-slate-400">2025 – 2027</span>
-            </div>
-            <h3 class="text-lg font-bold text-slate-950 dark:text-white">
-              M.Tech in VLSI and Embedded Systems
-            </h3>
-            <p class="text-sm font-medium text-slate-700 dark:text-slate-300 mt-0.5">
-              Indian Institute of Information Technology (IIIT), Guwahati
-            </p>
-            <p class="text-sm text-slate-600 dark:text-slate-400 mt-3 leading-relaxed">
-              Conducting M.Tech Thesis Project-I (EC 695) research on a 9-bit Sample-and-Hold &amp; Successive Approximation Register (SAR) ADC in 180&nbsp;nm CMOS. Coursework and lab focus areas include Analog IC Design, Mixed-Signal Data Converters, Digital VLSI Design, Design for Testability (DFT), and Embedded Systems Architecture.
-            </p>
-          </div>
-        </div>
-
-        <!-- Item 2: Embedded Firmware Engineer at WAM Electronics -->
-        <div class="relative pl-8 sm:pl-10">
-          <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-slate-50 dark:ring-slate-950"></span>
-          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-xs">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <span class="inline-flex items-center px-2.5 py-0.5 rounded font-mono text-xs font-medium bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/60">
-                WORK EXPERIENCE // INDUSTRY
-              </span>
-              <span class="font-mono text-xs font-medium text-slate-500 dark:text-slate-400">July 2024 – August 2025</span>
-            </div>
-            <h3 class="text-lg font-bold text-slate-950 dark:text-white">
-              Embedded Firmware Engineer
-            </h3>
-            <p class="text-sm font-medium text-slate-700 dark:text-slate-300 mt-0.5">
-              WAM Electronics Pvt. Ltd., Noida
-            </p>
-            <ul class="mt-3 space-y-2 text-sm text-slate-600 dark:text-slate-400 list-disc list-inside">
-              <li>Architected and maintained production Embedded C firmware for <strong class="text-slate-800 dark:text-slate-200 font-medium">3.3&nbsp;kW–22&nbsp;kW AC Electric Vehicle Supply Equipment (EVSE)</strong> chargers with control pilot PWM signaling and multi-level safety fault protection.</li>
-              <li>Engineered standalone <strong class="text-slate-800 dark:text-slate-200 font-medium">Industrial AC Monitoring &amp; Control</strong> systems on ESP32 using Modbus RTU over RS-485 and A7670 4G/GSM cloud telemetry (MQTT(S), HTTP(S), FTP(S) FOTA).</li>
-              <li>Built <strong class="text-slate-800 dark:text-slate-200 font-medium">nRF24L01 Wireless Temperature Gateways</strong> (STM32/ESP32) and <strong class="text-slate-800 dark:text-slate-200 font-medium">PN532 NFC/RFID UART Authentication</strong> modules for contactless user access control.</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Item 3: B.Tech ECE -->
-        <div class="relative pl-8 sm:pl-10">
-          <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-slate-50 dark:ring-slate-950"></span>
-          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-xs">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <span class="inline-flex items-center px-2.5 py-0.5 rounded font-mono text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">
-                EDUCATION // UNDERGRADUATE
-              </span>
-              <span class="font-mono text-xs font-medium text-slate-500 dark:text-slate-400">2020 – 2024</span>
-            </div>
-            <h3 class="text-lg font-bold text-slate-950 dark:text-white">
-              B.Tech in Electronics and Communication Engineering
-            </h3>
-            <p class="text-sm font-medium text-slate-700 dark:text-slate-300 mt-0.5">
-              Shri Ramswaroop Memorial College of Engineering and Management, Lucknow
-            </p>
-            <p class="text-sm text-slate-600 dark:text-slate-400 mt-3 leading-relaxed">
-              Built core foundations in CMOS Digital Circuits, Microprocessors &amp; Microcontrollers, Analog Electronics, Signals &amp; Systems, and Embedded Hardware Prototyping.
-            </p>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- 5. CONTACT & GITHUB PAGES DEPLOYMENT HELPER -->
-    <section id="contact" class="py-16 sm:py-20">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
-        <!-- Left Column: Direct Contact Details -->
-        <div class="lg:col-span-5 space-y-6">
+    <!-- Projects Section -->
+    <section id="projects">
+      <div class="container">
+        <div class="section-head">
           <div>
-            <span class="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">04 // Get In Touch</span>
-            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1">Contact &amp; Collaboration</h2>
-            <p class="text-sm text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
-              Open to research collaborations, semiconductor internships, and full-time roles in Analog/Mixed-Signal IC Design, Physical/Digital VLSI Design, and Embedded Systems Engineering.
-            </p>
+            <span class="section-num mono">SECTION 01 // HARDWARE &amp; FIRMWARE PORTFOLIO</span>
+            <h2 class="section-title">Selected Engineering Projects</h2>
           </div>
-
-          <div class="space-y-3">
-            <!-- Email Copy Card -->
-            <div class="flex items-center justify-between p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-              <div class="min-w-0 pr-3">
-                <span class="block font-mono text-[11px] text-slate-400 uppercase">Email</span>
-                <span class="block text-sm font-medium truncate">dheerajsharma2422@gmail.com</span>
-              </div>
-              <button onclick="copyText('dheerajsharma2422@gmail.com', 'Email copied to clipboard!')" class="shrink-0 px-3 py-1.5 rounded-lg font-mono text-xs bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
-                Copy
-              </button>
-            </div>
-
-            <!-- Location Card -->
-            <div class="flex items-center justify-between p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-              <div>
-                <span class="block font-mono text-[11px] text-slate-400 uppercase">Location</span>
-                <span class="block text-sm font-medium">IIIT Guwahati, Assam, India</span>
-              </div>
-              <span class="font-mono text-xs text-slate-500">IST (UTC+5:30)</span>
-            </div>
-
-            <!-- Social Links -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-              <a href="https://github.com/dhirrajsharma" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-2 p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-slate-400 dark:hover:border-slate-600 text-sm font-medium transition-colors">
-                <div class="flex items-center gap-2.5 min-w-0">
-                  <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path></svg>
-                  <div class="min-w-0">
-                    <span class="block text-xs font-semibold leading-tight">GitHub</span>
-                    <span class="block font-mono text-[11px] text-slate-500 dark:text-slate-400 truncate">github.com/dhirrajsharma</span>
-                  </div>
-                </div>
-                <svg class="w-3.5 h-3.5 shrink-0 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
-              </a>
-              <a href="https://www.linkedin.com/in/dhirrajsharma" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-2 p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-slate-400 dark:hover:border-slate-600 text-sm font-medium transition-colors">
-                <div class="flex items-center gap-2.5 min-w-0">
-                  <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path></svg>
-                  <div class="min-w-0">
-                    <span class="block text-xs font-semibold leading-tight">LinkedIn</span>
-                    <span class="block font-mono text-[11px] text-slate-500 dark:text-slate-400 truncate">linkedin.com/in/dhirrajsharma</span>
-                  </div>
-                </div>
-                <svg class="w-3.5 h-3.5 shrink-0 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
-              </a>
-            </div>
+          <div class="filter-bar mono" id="filterBar">
+            <button class="filter-btn active" data-filter="all">All (7)</button>
+            <button class="filter-btn" data-filter="analog">Analog &amp; Mixed-Signal (2)</button>
+            <button class="filter-btn" data-filter="digital">Digital VLSI &amp; FPGA (1)</button>
+            <button class="filter-btn" data-filter="embedded">Embedded Systems (4)</button>
           </div>
         </div>
 
-        <!-- Right Column: Interactive Contact Form -->
-        <div class="lg:col-span-7">
-          <form id="contact-form" onsubmit="handleContactSubmit(event)" class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-xs space-y-5">
-            <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4">
-              <h3 class="font-semibold text-base">Send a Direct Message</h3>
-              <span class="font-mono text-[11px] text-slate-400">STATIC-READY FORM</span>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label for="sender-name" class="block font-mono text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">Name</label>
-                <input id="sender-name" type="text" required placeholder="Dr. / Recruiter Name" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900 dark:focus:ring-sky-400" />
-              </div>
-              <div>
-                <label for="sender-email" class="block font-mono text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">Email Address</label>
-                <input id="sender-email" type="email" required placeholder="name@organization.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900 dark:focus:ring-sky-400" />
-              </div>
-            </div>
-
+        <div class="projects-grid" id="projectsGrid">
+          <!-- Project 1: 9-Bit S/H & SAR ADC -->
+          <article class="project-card" data-category="analog">
             <div>
-              <label for="sender-subject" class="block font-mono text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">Subject / Domain</label>
-              <select id="sender-subject" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900 dark:focus:ring-sky-400">
-                <option value="Analog / Mixed-Signal IC Role">Analog / Mixed-Signal IC Opportunity</option>
-                <option value="Digital VLSI / RTL / FPGA Role">Digital VLSI / RTL / FPGA Opportunity</option>
-                <option value="Embedded Systems / Firmware Role">Embedded Systems / Firmware Opportunity</option>
-                <option value="Research Collaboration">Research Collaboration / Technical Inquiry</option>
-              </select>
-            </div>
-
-            <div>
-              <label for="sender-message" class="block font-mono text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">Message</label>
-              <textarea id="sender-message" rows="4" required placeholder="Write your message regarding roles, thesis work, or project schematics..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900 dark:focus:ring-sky-400"></textarea>
-            </div>
-
-            <div class="flex flex-wrap items-center justify-between gap-4 pt-1">
-              <p class="text-xs text-slate-500 dark:text-slate-400">
-                Connects via mail client or Formspree endpoint on GitHub Pages.
+              <div class="project-meta mono">
+                <span class="domain-pill">Analog / Mixed-Signal IC</span>
+                <span>M.Tech Thesis (EC 695)</span>
+              </div>
+              <h3>9-Bit Sample-and-Hold &amp; SAR ADC Architecture (180 nm CMOS)</h3>
+              <p class="project-desc">
+                Designed a 9-bit Sample-and-Hold front-end and Successive Approximation Register (SAR) ADC in 180 nm CMOS using Cadence Virtuoso, integrating an NMOS-input fully differential folded-cascode op-amp, non-overlapping clock generator, two-rank SAR logic, and SKILL-scripted 9-bit CDAC.
               </p>
-              <button type="submit" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-950 font-medium text-sm hover:bg-slate-800 dark:hover:bg-slate-200 transition-colors cursor-pointer">
-                <span>Compose &amp; Send</span>
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
-              </button>
+              <div class="metrics-strip mono">
+                <div class="metric-item">
+                  <strong>9-Bit / 100 MS/s</strong>
+                  <span>SAR &amp; S/H Sampling</span>
+                </div>
+                <div class="metric-item">
+                  <strong>&gt;65 dB / &gt;60° PM</strong>
+                  <span>Uncompensated Folded-Cascode</span>
+                </div>
+              </div>
+              <div class="tag-list mono">
+                <span class="tag">Cadence Virtuoso</span>
+                <span class="tag">Spectre</span>
+                <span class="tag">180 nm CMOS</span>
+                <span class="tag">Cadence SKILL</span>
+                <span class="tag">SAR Logic &amp; CDAC</span>
+              </div>
             </div>
+            <div class="card-footer mono">
+              <span>IIIT Guwahati</span>
+              <button class="btn icon-btn view-spec-btn" data-project="sar_adc">View Specs →</button>
+            </div>
+          </article>
+
+          <!-- Project 2: Mixed-Signal Building Blocks & Pipelined ADC -->
+          <article class="project-card" data-category="analog">
+            <div>
+              <div class="project-meta mono">
+                <span class="domain-pill">Analog / Mixed-Signal IC</span>
+                <span>2025 – 2026</span>
+              </div>
+              <h3>CMOS Mixed-Signal Building Blocks &amp; Pipelined ADC Study</h3>
+              <p class="project-desc">
+                Transistor-level schematic design and Spectre verification of high-speed data-converter sub-blocks—including a 3-bit Flash ADC, 3-bit current-steering DAC, op-amp VCO, and flip-around T/H circuits—alongside system-level study of the AD9253 Pipelined ADC.
+              </p>
+              <div class="metrics-strip mono">
+                <div class="metric-item">
+                  <strong>Flash &amp; Pipelined</strong>
+                  <span>ADC Topologies</span>
+                </div>
+                <div class="metric-item">
+                  <strong>3-Bit CS-DAC</strong>
+                  <span>Current-Steering &amp; VCO</span>
+                </div>
+              </div>
+              <div class="tag-list mono">
+                <span class="tag">Cadence Virtuoso</span>
+                <span class="tag">Flash ADC</span>
+                <span class="tag">Current-Steering DAC</span>
+                <span class="tag">AD9253 Pipelined ADC</span>
+              </div>
+            </div>
+            <div class="card-footer mono">
+              <span>IIIT Guwahati</span>
+              <button class="btn icon-btn view-spec-btn" data-project="mixed_blocks">View Specs →</button>
+            </div>
+          </article>
+
+          <!-- Project 3: FPGA SPI Ambient Light Sensor -->
+          <article class="project-card" data-category="digital">
+            <div>
+              <div class="project-meta mono">
+                <span class="domain-pill">Digital VLSI / FPGA</span>
+                <span>2026</span>
+              </div>
+              <h3>FPGA-Based SPI Ambient Light Sensing &amp; Telemetry Controller</h3>
+              <p class="project-desc">
+                Synthesized a custom synchronous SPI Master FSM in Verilog HDL on a Xilinx Basys 3 FPGA to interface with a Pmod ALS sensor, driving a real-time 8-bit LED illuminance bar-graph verified in Vivado behavioral simulation and on hardware.
+              </p>
+              <div class="metrics-strip mono">
+                <div class="metric-item">
+                  <strong>8-Bit Resolution</strong>
+                  <span>Real-Time LED Bar-Graph</span>
+                </div>
+                <div class="metric-item">
+                  <strong>Artix-7 FPGA</strong>
+                  <span>Basys 3 + Pmod ALS</span>
+                </div>
+              </div>
+              <div class="tag-list mono">
+                <span class="tag">Verilog HDL</span>
+                <span class="tag">Xilinx Vivado</span>
+                <span class="tag">SPI Master FSM</span>
+                <span class="tag">Basys 3 FPGA</span>
+              </div>
+            </div>
+            <div class="card-footer mono">
+              <span>RTL + Hardware Verified</span>
+              <button class="btn icon-btn view-spec-btn" data-project="fpga_spi">View Specs →</button>
+            </div>
+          </article>
+
+          <!-- Project 4: EVSE Charger Firmware -->
+          <article class="project-card" data-category="embedded">
+            <div>
+              <div class="project-meta mono">
+                <span class="domain-pill">Embedded Firmware</span>
+                <span>2024 – 2025</span>
+              </div>
+              <h3>EVSE Electric Vehicle Charger Firmware (3.3 kW – 22 kW)</h3>
+              <p class="project-desc">
+                Developed production embedded C firmware for single-phase and three-phase EVSE charging stations (3.3 kW to 22 kW), managing Control Pilot (CP) PWM signaling, contactor interlocks, fault protection, and energy metering.
+              </p>
+              <div class="metrics-strip mono">
+                <div class="metric-item">
+                  <strong>3.3 kW – 22 kW</strong>
+                  <span>AC Charger Ratings</span>
+                </div>
+                <div class="metric-item">
+                  <strong>IEC 61851 CP</strong>
+                  <span>PWM &amp; Fault Interlocks</span>
+                </div>
+              </div>
+              <div class="tag-list mono">
+                <span class="tag">Embedded C</span>
+                <span class="tag">STM32 / ESP32</span>
+                <span class="tag">Control Pilot PWM</span>
+                <span class="tag">Power &amp; Safety Control</span>
+              </div>
+            </div>
+            <div class="card-footer mono">
+              <span>WAM Electronics Pvt. Ltd.</span>
+              <button class="btn icon-btn view-spec-btn" data-project="evse">View Specs →</button>
+            </div>
+          </article>
+
+          <!-- Project 5: Industrial AC Monitoring & Control System -->
+          <article class="project-card" data-category="embedded">
+            <div>
+              <div class="project-meta mono">
+                <span class="domain-pill">Embedded Systems</span>
+                <span>2024 – 2025</span>
+              </div>
+              <h3>Industrial AC Monitoring &amp; Remote Control System</h3>
+              <p class="project-desc">
+                Engineered an industrial AC electrical parameter monitoring and load-control unit built around ESP32, polling multifunction energy meters over RS-485 Modbus RTU and transmitting telemetry/control commands via an A7670 4G/GSM modem.
+              </p>
+              <div class="metrics-strip mono">
+                <div class="metric-item">
+                  <strong>Modbus RTU</strong>
+                  <span>RS-485 Multi-Drop Bus</span>
+                </div>
+                <div class="metric-item">
+                  <strong>A7670 4G/GSM</strong>
+                  <span>Cellular Telemetry &amp; Control</span>
+                </div>
+              </div>
+              <div class="tag-list mono">
+                <span class="tag">ESP32</span>
+                <span class="tag">Modbus over RS-485</span>
+                <span class="tag">A7670 GSM/4G</span>
+                <span class="tag">Embedded C</span>
+              </div>
+            </div>
+            <div class="card-footer mono">
+              <span>WAM Electronics Pvt. Ltd.</span>
+              <button class="btn icon-btn view-spec-btn" data-project="ac_monitor">View Specs →</button>
+            </div>
+          </article>
+
+          <!-- Project 6: nRF24L01 Wireless Temperature Monitoring Gateway -->
+          <article class="project-card" data-category="embedded">
+            <div>
+              <div class="project-meta mono">
+                <span class="domain-pill">Embedded IoT</span>
+                <span>2024 – 2025</span>
+              </div>
+              <h3>nRF24L01 Wireless Temperature Monitoring Gateway</h3>
+              <p class="project-desc">
+                Architected a multi-node wireless temperature telemetry network using STM32 sensor nodes communicating over 2.4 GHz nRF24L01 RF links to an ESP32 edge gateway publishing encrypted payloads to cloud brokers over MQTT(S).
+              </p>
+              <div class="metrics-strip mono">
+                <div class="metric-item">
+                  <strong>2.4 GHz RF Mesh</strong>
+                  <span>nRF24L01 + STM32 Nodes</span>
+                </div>
+                <div class="metric-item">
+                  <strong>MQTT(S) / TLS</strong>
+                  <span>ESP32 Cloud Uplink</span>
+                </div>
+              </div>
+              <div class="tag-list mono">
+                <span class="tag">STM32</span>
+                <span class="tag">ESP32</span>
+                <span class="tag">nRF24L01 RF</span>
+                <span class="tag">MQTT(S)</span>
+                <span class="tag">SPI</span>
+              </div>
+            </div>
+            <div class="card-footer mono">
+              <span>WAM Electronics Pvt. Ltd.</span>
+              <button class="btn icon-btn view-spec-btn" data-project="wireless_gateway">View Specs →</button>
+            </div>
+          </article>
+
+          <!-- Project 7: PN532 NFC RFID Authentication System -->
+          <article class="project-card" data-category="embedded">
+            <div>
+              <div class="project-meta mono">
+                <span class="domain-pill">Embedded Security</span>
+                <span>2024 – 2025</span>
+              </div>
+              <h3>PN532 NFC RFID Contactless Authentication System</h3>
+              <p class="project-desc">
+                Implemented a deterministic UART driver and frame parser for the NXP PN532 NFC/RFID controller to perform ISO/IEC 14443A UID credential verification, access authorization, and relay actuation for embedded terminals.
+              </p>
+              <div class="metrics-strip mono">
+                <div class="metric-item">
+                  <strong>13.56 MHz NFC</strong>
+                  <span>ISO/IEC 14443A</span>
+                </div>
+                <div class="metric-item">
+                  <strong>UART Frame Driver</strong>
+                  <span>Non-Blocking State Machine</span>
+                </div>
+              </div>
+              <div class="tag-list mono">
+                <span class="tag">PN532 NFC</span>
+                <span class="tag">UART</span>
+                <span class="tag">Embedded C</span>
+                <span class="tag">Access Control</span>
+              </div>
+            </div>
+            <div class="card-footer mono">
+              <span>WAM Electronics Pvt. Ltd.</span>
+              <button class="btn icon-btn view-spec-btn" data-project="nfc_auth">View Specs →</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Matrix -->
+    <section id="skills">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-num mono">SECTION 02 // TECHNICAL CAPABILITIES</span>
+            <h2 class="section-title">Skills &amp; EDA Toolchain</h2>
+          </div>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-box">
+            <h3 class="mono">Analog &amp; Mixed-Signal IC</h3>
+            <div class="skill-items mono">
+              <span class="skill-chip">Cadence Virtuoso</span>
+              <span class="skill-chip">Spectre Simulator</span>
+              <span class="skill-chip">Cadence SKILL</span>
+              <span class="skill-chip">Folded-Cascode OTA</span>
+              <span class="skill-chip">9-Bit SAR ADC &amp; CDAC</span>
+              <span class="skill-chip">Sample &amp; Hold (S/H)</span>
+              <span class="skill-chip">Flash &amp; Pipelined ADC</span>
+              <span class="skill-chip">180 nm CMOS</span>
+            </div>
+          </div>
+
+          <div class="skill-box">
+            <h3 class="mono">Digital VLSI &amp; DFT</h3>
+            <div class="skill-items mono">
+              <span class="skill-chip">Verilog HDL</span>
+              <span class="skill-chip">SystemVerilog</span>
+              <span class="skill-chip">Xilinx Vivado</span>
+              <span class="skill-chip">Basys 3 FPGA</span>
+              <span class="skill-chip">RTL FSM Design</span>
+              <span class="skill-chip">DFT &amp; Scan Chains</span>
+              <span class="skill-chip">Fault Models &amp; ATPG</span>
+              <span class="skill-chip">ASIC Design Flow</span>
+            </div>
+          </div>
+
+          <div class="skill-box">
+            <h3 class="mono">Embedded Firmware &amp; MCUs</h3>
+            <div class="skill-items mono">
+              <span class="skill-chip">Embedded C</span>
+              <span class="skill-chip">STM32 (ARM Cortex-M)</span>
+              <span class="skill-chip">ESP32</span>
+              <span class="skill-chip">ATmega32</span>
+              <span class="skill-chip">Interrupts &amp; Timers</span>
+              <span class="skill-chip">DMA &amp; ADC Peripherals</span>
+              <span class="skill-chip">Bare-Metal &amp; RTOS</span>
+            </div>
+          </div>
+
+          <div class="skill-box">
+            <h3 class="mono">Protocols &amp; Environments</h3>
+            <div class="skill-items mono">
+              <span class="skill-chip">UART / SPI / I2C</span>
+              <span class="skill-chip">Modbus over RS-485</span>
+              <span class="skill-chip">nRF24L01 RF</span>
+              <span class="skill-chip">MQTT(S) / HTTP(S)</span>
+              <span class="skill-chip">FTP(S) / GSM A7670</span>
+              <span class="skill-chip">RHEL 8.7 &amp; Ubuntu</span>
+              <span class="skill-chip">MATLAB &amp; LaTeX</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience & Education -->
+    <section id="experience">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-num mono">SECTION 03 // CAREER &amp; ACADEMICS</span>
+            <h2 class="section-title">Experience &amp; Education</h2>
+          </div>
+        </div>
+
+        <div class="timeline-grid">
+          <div class="timeline-col">
+            <h3 class="mono">INDUSTRIAL EXPERIENCE</h3>
+            <div class="timeline-item">
+              <div class="timeline-date mono">JULY 2024 – AUGUST 2025 // NOIDA, UTTAR PRADESH</div>
+              <div class="timeline-role">Embedded Firmware Engineer</div>
+              <div class="timeline-org">WAM Electronics Pvt. Ltd.</div>
+              <ul class="timeline-list">
+                <li>Designed and maintained bare-metal and RTOS firmware in Embedded C across <strong>STM32, ESP32, and ATmega32</strong> microcontrollers for industrial power and IoT hardware.</li>
+                <li>Developed <strong>EVSE charger firmware (3.3 kW to 22 kW)</strong> implementing Control Pilot PWM state machines, safety interlocks, and power fault diagnostics.</li>
+                <li>Built an <strong>Industrial AC Monitoring &amp; Control System</strong> using ESP32, Modbus RTU over RS-485, and A7670 4G/GSM cellular communication.</li>
+                <li>Architected a multi-node <strong>nRF24L01 wireless temperature gateway</strong> (STM32 + ESP32) with encrypted MQTT(S) cloud telemetry, and integrated a <strong>PN532 NFC RFID authentication</strong> subsystem over UART.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="timeline-col">
+            <h3 class="mono">ACADEMIC QUALIFICATIONS</h3>
+            <div class="timeline-item">
+              <div class="timeline-date mono">2025 – 2027 (PURSUING) // GUWAHATI, ASSAM</div>
+              <div class="timeline-role">M.Tech in VLSI and Embedded Systems</div>
+              <div class="timeline-org">Indian Institute of Information Technology, Guwahati (IIITG)</div>
+              <ul class="timeline-list">
+                <li><strong>Thesis Project-I (EC 695):</strong> Designing a 9-bit Sample-and-Hold &amp; SAR ADC in 180 nm CMOS featuring an uncompensated folded-cascode op-amp (&gt;60–70 dB gain, &gt;60° PM), non-overlapping clock logic, and SKILL-generated 9-bit CDAC.</li>
+                <li>Coursework &amp; Labs: Analog/Mixed-Signal IC Design, Digital VLSI Design, Design for Testability (DFT), and FPGA Prototyping.</li>
+              </ul>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-date mono">2020 – 2024 // LUCKNOW, UTTAR PRADESH</div>
+              <div class="timeline-role">B.Tech in Electronics &amp; Communication Engineering</div>
+              <div class="timeline-org">Shri Ramswaroop Memorial College of Engineering and Management</div>
+              <ul class="timeline-list">
+                <li>Core foundation in semiconductor devices, analog electronic circuits, digital logic design, microprocessors, and embedded systems.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-num mono">SECTION 04 // DIRECT COMMUNICATION</span>
+            <h2 class="section-title">Contact &amp; Availability</h2>
+          </div>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card">
+            <p style="font-size: 0.92rem; color: var(--text-muted); margin-bottom: 1.25rem;">
+              Currently pursuing M.Tech at IIIT Guwahati (2025–2027). Available for internships, research collaborations, and full-time roles in <strong>Analog/Mixed-Signal IC Design</strong>, <strong>Digital VLSI / DFT</strong>, and <strong>Embedded Firmware Engineering</strong>.
+            </p>
+            <div class="contact-row">
+              <span class="mono"><strong>EMAIL</strong></span>
+              <span class="mono">
+                <a href="mailto:dheerajsharma2422@gmail.com">dheerajsharma2422@gmail.com</a>
+                <button class="btn icon-btn" id="copyEmailBtn" style="margin-left: 0.4rem;">Copy</button>
+              </span>
+            </div>
+            <div class="contact-row">
+              <span class="mono"><strong>LOCATION</strong></span>
+              <span class="mono">IIIT Guwahati, Assam, India</span>
+            </div>
+            <div class="contact-row">
+              <span class="mono"><strong>GITHUB</strong></span>
+              <a class="mono" href="https://github.com/dhirrajsharma" target="_blank" rel="noopener">github.com/dhirrajsharma ↗</a>
+            </div>
+            <div class="contact-row">
+              <span class="mono"><strong>LINKEDIN</strong></span>
+              <a class="mono" href="https://www.linkedin.com/in/dhirrajsharma" target="_blank" rel="noopener">linkedin.com/in/dhirrajsharma ↗</a>
+            </div>
+          </div>
+
+          <form class="contact-card" id="contactForm">
+            <div class="form-group">
+              <label class="mono" for="senderName">Your Name</label>
+              <input type="text" id="senderName" required placeholder="e.g., Hiring Manager / Research Lead" />
+            </div>
+            <div class="form-group">
+              <label class="mono" for="senderEmail">Your Email</label>
+              <input type="email" id="senderEmail" required placeholder="name@company.com" />
+            </div>
+            <div class="form-group">
+              <label class="mono" for="senderMsg">Message</label>
+              <textarea id="senderMsg" rows="4" required placeholder="Hello Dheeraj, I reviewed your 9-bit SAR ADC and embedded firmware portfolio..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Compose Email via Mail Client →</button>
           </form>
         </div>
       </div>
     </section>
-
   </main>
 
   <!-- Footer -->
-  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-950/70">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div class="text-xs text-slate-500 dark:text-slate-400 text-center sm:text-left">
-        <p class="font-medium text-slate-700 dark:text-slate-300">&copy; 2026 Dheeraj Kumar Sharma. All rights reserved.</p>
-        <p class="font-mono text-[11px] mt-0.5">Single-File Static Build &bull; Ready for GitHub Pages (<code class="text-slate-700 dark:text-slate-300">dhirrajsharma.github.io</code>)</p>
-      </div>
-
-      <div class="flex flex-wrap items-center justify-center gap-3">
-        <a href="https://github.com/dhirrajsharma" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg font-mono text-xs border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-          <span>GitHub</span>
-        </a>
-        <a href="https://www.linkedin.com/in/dhirrajsharma" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg font-mono text-xs border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-          <span>LinkedIn</span>
-        </a>
-        <button onclick="downloadStandaloneHTML()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg font-mono text-xs border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
-          <span>Download index.html</span>
-        </button>
-        <a href="#" class="p-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Back to top">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>
-        </a>
+  <footer>
+    <div class="container footer-inner mono">
+      <span>© 2026 DHEERAJ KUMAR SHARMA // IIIT GUWAHATI</span>
+      <div>
+        <a href="https://github.com/dhirrajsharma" target="_blank" rel="noopener" style="margin-right: 1rem;">GitHub</a>
+        <a href="https://www.linkedin.com/in/dhirrajsharma" target="_blank" rel="noopener" style="margin-right: 1rem;">LinkedIn</a>
+        <button class="btn icon-btn" id="downloadSourceBtn">Download index.html</button>
       </div>
     </div>
   </footer>
 
-  <!-- ===================================================================== -->
-  <!-- MODAL 1: INTERACTIVE PROJECT TECHNICAL DETAIL MODAL                   -->
-  <!-- ===================================================================== -->
-  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-slate-950/60 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="modal-project-title">
-    <div class="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl p-6 sm:p-8">
-      <!-- Close Button -->
-      <button onclick="closeProjectModal()" aria-label="Close modal" class="absolute top-5 right-5 p-2 rounded-lg text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
-      </button>
-
-      <!-- Modal Dynamic Content -->
-      <div id="project-modal-content" class="space-y-6"></div>
+  <!-- Project Technical Specification Modal -->
+  <div class="modal-backdrop" id="specModal" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <span class="doc-id mono" id="modalDomain">DOMAIN</span>
+          <h3 id="modalTitle" style="font-size: 1.3rem; font-weight: 800;">Project Title</h3>
+        </div>
+        <button class="btn icon-btn mono" id="closeSpecModal">ESC / CLOSE</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- MODAL 2: RESUME / CV PREVIEW & PRINT MODAL                            -->
-  <!-- ===================================================================== -->
-  <div id="resume-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-slate-950/60 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="resume-modal-title">
-    <div class="relative w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl">
-      <!-- Sticky Top Action Bar -->
-      <div class="no-print sticky top-0 z-10 flex items-center justify-between px-6 py-4 bg-slate-50/95 dark:bg-slate-950/95 backdrop-blur-xs border-b border-slate-200 dark:border-slate-800">
-        <span id="resume-modal-title" class="font-mono text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300">Curriculum Vitae // Print-Ready View</span>
-        <div class="flex items-center gap-2">
-          <button onclick="window.print()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-slate-900 dark:bg-white text-white dark:text-slate-950 font-mono text-xs font-medium hover:bg-slate-800 dark:hover:bg-slate-200 transition-colors cursor-pointer">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
-            <span>Print / Save PDF</span>
-          </button>
-          <button onclick="closeResumeModal()" aria-label="Close resume modal" class="p-1.5 rounded-lg text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/70 dark:hover:bg-slate-800 transition-colors">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
-          </button>
+  <!-- Printable Resume / CV Modal -->
+  <div class="modal-backdrop" id="resumeModal" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-head no-print">
+        <span class="mono" style="font-weight: 700;">CURRICULUM VITAE // PRINTABLE VIEW</span>
+        <div style="display: flex; gap: 0.5rem;">
+          <button class="btn btn-primary icon-btn mono" onclick="window.print()">Print / Save PDF</button>
+          <button class="btn icon-btn mono" id="closeResumeModal">Close</button>
         </div>
       </div>
-
-      <!-- Printable Resume Sheet -->
-      <div id="resume-printable" class="p-6 sm:p-10 space-y-6 text-slate-800 dark:text-slate-200">
-        <!-- Header -->
-        <div class="border-b-2 border-slate-900 dark:border-slate-700 pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-          <div>
-            <h2 class="text-2xl font-bold tracking-tight text-slate-950 dark:text-white">DHEERAJ KUMAR SHARMA</h2>
-            <p class="text-sm font-medium text-slate-600 dark:text-slate-400">Analog/Mixed-Signal IC Design &bull; Digital VLSI &bull; Embedded Systems</p>
-          </div>
-          <div class="font-mono text-xs text-slate-600 dark:text-slate-400 sm:text-right space-y-0.5">
-            <p>IIIT Guwahati, Assam, India</p>
-            <p>dheerajsharma2422@gmail.com</p>
-            <p><a href="https://github.com/dhirrajsharma" target="_blank" rel="noopener noreferrer" class="underline hover:text-slate-950 dark:hover:text-white">github.com/dhirrajsharma</a></p>
-            <p><a href="https://www.linkedin.com/in/dhirrajsharma" target="_blank" rel="noopener noreferrer" class="underline hover:text-slate-950 dark:hover:text-white">linkedin.com/in/dhirrajsharma</a></p>
-          </div>
-        </div>
-
-        <!-- Education -->
-        <div>
-          <h3 class="font-mono text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white border-b border-slate-200 dark:border-slate-800 pb-1 mb-3">Education</h3>
-          <div class="space-y-3 text-sm">
-            <div class="flex justify-between gap-4">
-              <div>
-                <p class="font-semibold">Indian Institute of Information Technology (IIIT), Guwahati</p>
-                <p class="text-slate-600 dark:text-slate-400">M.Tech in VLSI and Embedded Systems</p>
-              </div>
-              <span class="font-mono text-xs shrink-0 text-slate-500">2025 – 2027</span>
-            </div>
-            <div class="flex justify-between gap-4">
-              <div>
-                <p class="font-semibold">Shri Ramswaroop Memorial College of Engineering and Management, Lucknow</p>
-                <p class="text-slate-600 dark:text-slate-400">B.Tech in Electronics and Communication Engineering</p>
-              </div>
-              <span class="font-mono text-xs shrink-0 text-slate-500">2020 – 2024</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Experience -->
-        <div>
-          <h3 class="font-mono text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white border-b border-slate-200 dark:border-slate-800 pb-1 mb-3">Work Experience</h3>
-          <div class="text-sm">
-            <div class="flex justify-between gap-4 mb-1">
-              <p class="font-semibold">Embedded Firmware Engineer &mdash; WAM Electronics Pvt. Ltd., Noida</p>
-              <span class="font-mono text-xs shrink-0 text-slate-500">Jul 2024 – Aug 2025</span>
-            </div>
-            <ul class="list-disc list-inside text-slate-600 dark:text-slate-400 space-y-1 text-xs leading-relaxed">
-              <li>Developed bare-metal and RTOS firmware for 3.3 kW–22 kW EV chargers and AC monitoring units on STM32 and ESP32.</li>
-              <li>Integrated Modbus RTU over RS-485 energy metering, PN532 NFC authentication over UART, and A7670 GSM cloud telemetry over MQTT(S)/HTTP(S)/FTP(S).</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Key Projects -->
-        <div>
-          <h3 class="font-mono text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white border-b border-slate-200 dark:border-slate-800 pb-1 mb-3">Selected VLSI &amp; Embedded Projects</h3>
-          <ul class="space-y-2.5 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-            <li><strong class="text-slate-900 dark:text-slate-100">9-Bit Sample-and-Hold &amp; SAR ADC Front-End (180 nm CMOS):</strong> M.Tech Thesis Project-I (EC 695) at IIIT Guwahati. Fully differential NMOS-input folded-cascode OTA (&gt;60–70 dB DC gain, &gt;60° phase margin without external compensation), 100 MHz sampling rate without external load capacitance, CMOS Schmitt trigger relaxation oscillator, non-overlapping clock generator, Anderson two-rank SAR logic, R-2R DAC, and SKILL-generated 9-bit CDAC.</li>
-            <li><strong class="text-slate-900 dark:text-slate-100">CMOS Mixed-Signal Building Blocks &amp; Pipelined ADC Study:</strong> 3-bit Flash ADC, 3-bit current-steering DAC, op-amp VCO, track-and-hold topologies in Cadence Virtuoso, plus AD9253 Pipelined ADC architecture study.</li>
-            <li><strong class="text-slate-900 dark:text-slate-100">FPGA-Based SPI Ambient Light Sensing System:</strong> Synthesized Verilog HDL SPI master controller on Xilinx Vivado targeting Digilent Basys 3 (Artix-7) + Pmod ALS with real-time 8-bit LED bar-graph output.</li>
-            <li><strong class="text-slate-900 dark:text-slate-100">EVSE Electric Vehicle Charger Firmware (3.3 kW–22 kW):</strong> Embedded C control pilot PWM signaling, safety fault protection, and charging state-machine management.</li>
-            <li><strong class="text-slate-900 dark:text-slate-100">Industrial AC Monitoring &amp; Control System:</strong> 3-phase/single-phase AC parameter monitoring and remote load control via ESP32, Modbus RTU (RS-485), and A7670 4G/GSM telemetry.</li>
-            <li><strong class="text-slate-900 dark:text-slate-100">Wireless Temperature Gateway &amp; PN532 NFC Authentication:</strong> Multi-node nRF24L01 (STM32) to ESP32 MQTT(S) telemetry gateway; standalone PN532 NFC/RFID UART contactless access control firmware.</li>
-          </ul>
-        </div>
-
-        <!-- Technical Skills -->
-        <div>
-          <h3 class="font-mono text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white border-b border-slate-200 dark:border-slate-800 pb-1 mb-2">Technical Skills</h3>
-          <div class="text-xs text-slate-600 dark:text-slate-400 space-y-1">
-            <p><strong class="text-slate-900 dark:text-slate-100">EDA &amp; Tools:</strong> Cadence Virtuoso, Spectre, Cadence SKILL, Xilinx Vivado, MATLAB</p>
-            <p><strong class="text-slate-900 dark:text-slate-100">HDLs &amp; Languages:</strong> Verilog HDL, SystemVerilog, Embedded C, C++, Python, LaTeX</p>
-            <p><strong class="text-slate-900 dark:text-slate-100">Hardware &amp; Protocols:</strong> STM32, ESP32, ATmega32, Basys 3 FPGA, UART, SPI, I2C, Modbus (RS-485), nRF24L01, MQTT(S), HTTP(S), FTP(S)</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- APPLICATION LOGIC & PROJECT DATA                                      -->
-  <!-- ===================================================================== -->
-  <script>
-    // Structured Engineering Project Repository
-    const projectsData = [
-      {
-        id: 'sar-sh-adc-9bit',
-        category: 'analog',
-        categoryLabel: 'Analog & Mixed-Signal IC',
-        badge: 'M.TECH THESIS PROJECT-I (EC 695)',
-        title: '9-Bit Sample-and-Hold & SAR ADC Front-End (180 nm CMOS)',
-        subtitle: 'IIIT Guwahati • 100 MS/s Switched-Capacitor S/H & Charge-Redistribution SAR ADC',
-        summary: 'Transistor-level design and Spectre verification of a 9-bit Sample-and-Hold & Successive Approximation Register (SAR) ADC in 180 nm CMOS, combining a 100 MHz folded-cascode S/H front-end with Anderson two-rank SAR logic and a SKILL-automated 9-bit CDAC.',
-        metrics: [
-          { label: 'Resolution / Node', value: '9-Bit / 180 nm' },
-          { label: 'Sampling Rate', value: '100 MHz (No C_L)' },
-          { label: 'OTA DC Gain', value: '> 60–70 dB' },
-          { label: 'Phase Margin', value: '> 60° (Uncomp.)' }
-        ],
-        tools: ['Cadence Virtuoso', 'Spectre', 'Cadence SKILL', '180 nm CMOS'],
-        architecture: [
-          'Designed an NMOS-input fully differential folded-cascode operational amplifier targeting >60–70 dB open-loop DC gain and >60° phase margin without an external compensation capacitor, achieving a 100 MHz sampling rate without external load capacitance.',
-          'Built an on-chip CMOS Schmitt trigger relaxation oscillator driving a cross-coupled non-overlapping two-phase clock generator and complementary transmission-gate switches to minimize charge injection during track-to-hold transitions.',
-          'Implemented Anderson-type two-rank SAR control logic alongside both an R-2R DAC and a 9-bit binary-weighted charge-redistribution capacitive DAC (CDAC) procedurally generated via Cadence SKILL scripting.'
-        ]
-      },
-      {
-        id: 'mixed-signal-blocks-adc',
-        category: 'analog',
-        categoryLabel: 'Analog & Mixed-Signal IC',
-        badge: 'DATA CONVERTERS & MIXED-SIGNAL',
-        title: 'CMOS Mixed-Signal Building Blocks & Pipelined ADC Study',
-        subtitle: 'Cadence Virtuoso Circuit Implementations & AD9253 Architecture Analysis',
-        summary: 'Transistor-level schematic design and transient/AC characterization of high-speed mixed-signal sub-blocks in Cadence Virtuoso, paired with an architectural study of the AD9253 Pipelined ADC.',
-        metrics: [
-          { label: 'Flash / DAC', value: '3-Bit Topologies' },
-          { label: 'Oscillator', value: 'Op-Amp VCO' },
-          { label: 'Sampling', value: 'Track-and-Hold' },
-          { label: 'Architecture', value: 'AD9253 Pipelined' }
-        ],
-        tools: ['Cadence Virtuoso', 'Spectre', 'MATLAB', 'Mixed-Signal IC'],
-        architecture: [
-          'Designed and simulated a 3-bit Flash ADC (resistive ladder, latched comparators, and thermometer-to-binary encoder) and a 3-bit current-steering DAC for high-speed conversion analysis.',
-          'Implemented an operational-amplifier-based Voltage-Controlled Oscillator (VCO) and evaluated NMOS vs. CMOS transmission-gate Track-and-Hold topologies for linearity and pedestal error.',
-          'Conducted an in-depth architectural study of the Analog Devices AD9253 14-bit multi-stage Pipelined ADC, examining MDAC residue amplification, 1.5-bit/stage redundancy, and digital error correction.'
-        ]
-      },
-      {
-        id: 'fpga-spi-als',
-        category: 'digital',
-        categoryLabel: 'Digital VLSI & FPGA',
-        badge: 'RTL & FPGA PROTOTYPING',
-        title: 'FPGA-Based SPI Ambient Light Sensing System',
-        subtitle: 'Verilog HDL • Xilinx Vivado • Digilent Basys 3 (Artix-7)',
-        summary: 'Synthesizable Verilog HDL SPI master controller interfacing a Digilent Basys 3 (Artix-7) FPGA board with a Digilent Pmod ALS sensor for real-time 8-bit ambient luminance bar-graph display.',
-        metrics: [
-          { label: 'Target Board', value: 'Basys 3 (Artix-7)' },
-          { label: 'Interface', value: 'SPI Master (Mode 0)' },
-          { label: 'Data Output', value: '8-Bit LED Bar-Graph' },
-          { label: 'HDL / EDA', value: 'Verilog / Vivado' }
-        ],
-        tools: ['Verilog HDL', 'Xilinx Vivado', 'Digilent Basys 3', 'SPI Protocol'],
-        architecture: [
-          'Architected a finite-state-machine (FSM) based SPI master controller in Verilog HDL with programmable clock division to sample the ADC081S021 converter on the Pmod ALS peripheral.',
-          'Extracted the 8-bit ambient light conversion frame from the 16-clock SPI serial bitstream (stripping leading/trailing zero padding bits).',
-          'Verified timing and protocol compliance via Xilinx Vivado behavioral/post-synthesis simulation testbenches before deploying onto Basys 3 hardware to drive an 8-bit LED bar-graph.'
-        ]
-      },
-      {
-        id: 'evse-charger-firmware',
-        category: 'embedded',
-        categoryLabel: 'Embedded Systems',
-        badge: 'WAM ELECTRONICS • EVSE',
-        title: 'EVSE Electric Vehicle Charger Firmware',
-        subtitle: '3.3 kW – 22 kW AC EV Chargers • Embedded C & Safety State Machines',
-        summary: 'Production Embedded C firmware for 3.3 kW to 22 kW single-phase and three-phase AC EVSE chargers featuring IEC 61851 control pilot PWM signaling, comprehensive electrical fault protection, and charging session state management.',
-        metrics: [
-          { label: 'Power Range', value: '3.3 kW – 22 kW AC' },
-          { label: 'Signaling', value: 'Control Pilot PWM' },
-          { label: 'Protection', value: 'OC / OV / UV / GF' },
-          { label: 'Language', value: 'Embedded C' }
-        ],
-        tools: ['Embedded C', 'STM32', 'Control Pilot PWM', 'EVSE Safety FSM'],
-        architecture: [
-          'Implemented deterministic charging state machines (Idle, Vehicle Detected, Ready/Charging, Fault, and Session Termination) compliant with IEC 61851 control pilot duty-cycle PWM signaling.',
-          'Engineered real-time hardware safety interlocks and fault-recovery routines for over-current (OC), grid over/under-voltage (OV/UV), relay weld detection, and earth/ground fault protection.',
-          'Optimized ADC current/voltage sampling and contactor actuation timing across 3.3 kW, 7.4 kW, 11 kW, and 22 kW AC charger variants.'
-        ]
-      },
-      {
-        id: 'industrial-ac-monitoring',
-        category: 'embedded',
-        categoryLabel: 'Embedded Systems',
-        badge: 'WAM ELECTRONICS • INDUSTRIAL IOT',
-        title: 'Industrial AC Monitoring & Control System',
-        subtitle: 'ESP32 • Modbus RTU (RS-485) • A7670 4G/GSM Cloud Telemetry',
-        summary: 'Real-time 3-phase and single-phase AC electrical parameter monitoring and remote load control platform built on ESP32, industrial RS-485 Modbus RTU energy meters, and A7670 4G/GSM cellular connectivity.',
-        metrics: [
-          { label: 'Phases', value: '1-Phase & 3-Phase' },
-          { label: 'Controller', value: 'ESP32 MCU' },
-          { label: 'Field Bus', value: 'Modbus RTU RS-485' },
-          { label: 'Telemetry', value: 'A7670 4G/GSM' }
-        ],
-        tools: ['ESP32', 'Embedded C', 'Modbus RTU (RS-485)', 'A7670 4G/GSM', 'MQTT(S) / HTTP(S)'],
-        architecture: [
-          'Developed non-blocking Modbus RTU master polling routines over half-duplex RS-485 to acquire per-phase RMS voltage, current, active/reactive power, power factor, and kWh energy registers.',
-          'Integrated SIMCom A7670 4G/GSM cellular modems for reliable cloud telemetry upload over MQTT(S)/HTTP(S), remote relay/contactor load switching commands, and FTP(S) OTA firmware updates.',
-          'Added local ring-buffer data logging and automatic network reconnection handling to ensure zero telemetry loss during cellular link interruptions.'
-        ]
-      },
-      {
-        id: 'wireless-temp-gateway',
-        category: 'embedded',
-        categoryLabel: 'Embedded Systems',
-        badge: 'WAM ELECTRONICS • WSN',
-        title: 'Wireless Temperature Monitoring Gateway',
-        subtitle: 'nRF24L01 2.4 GHz RF • STM32 Sensor Nodes • ESP32 MQTT(S) Edge Gateway',
-        summary: 'Multi-node wireless sensor network architecture pairing ultra-low-power STM32 + nRF24L01 2.4 GHz RF temperature sensor nodes with an ESP32 edge gateway publishing real-time telemetry over MQTT(S).',
-        metrics: [
-          { label: 'RF Link', value: 'nRF24L01 (2.4 GHz)' },
-          { label: 'Sensor Nodes', value: 'STM32 (SPI)' },
-          { label: 'Edge Gateway', value: 'ESP32 Bridge' },
-          { label: 'Cloud Protocol', value: 'MQTT(S) TLS' }
-        ],
-        tools: ['STM32', 'ESP32', 'nRF24L01 RF', 'SPI', 'MQTT(S)'],
-        architecture: [
-          'Developed SPI device drivers and multi-pipe addressing firmware for nRF24L01 2.4 GHz RF transceivers on STM32 sensor nodes with hardware auto-acknowledgment and CRC packet verification.',
-          'Implemented low-power periodic sleep/wake duty cycling on remote STM32 nodes to extend battery life while maintaining deterministic thermal reporting intervals.',
-          'Engineered an ESP32 edge gateway that aggregates RF packets from multiple sensor nodes, validates node IDs/timestamps, and publishes encrypted JSON payloads to cloud brokers over MQTT(S).'
-        ]
-      },
-      {
-        id: 'pn532-nfc-auth',
-        category: 'embedded',
-        categoryLabel: 'Embedded Systems',
-        badge: 'WAM ELECTRONICS • ACCESS CONTROL',
-        title: 'PN532 NFC RFID Authentication System',
-        subtitle: 'Contactless Access Control • PN532 13.56 MHz Controller over UART',
-        summary: 'Contactless access control and user authentication firmware module interfacing a PN532 NFC/RFID controller over UART with deterministic frame parsing and local credential validation.',
-        metrics: [
-          { label: 'NFC IC', value: 'PN532 (13.56 MHz)' },
-          { label: 'Host Interface', value: 'UART (HSU Mode)' },
-          { label: 'Card Standard', value: 'ISO14443A / MIFARE' },
-          { label: 'Validation', value: 'Deterministic FSM' }
-        ],
-        tools: ['Embedded C', 'PN532 NFC', 'UART', 'ISO14443A / RFID'],
-        architecture: [
-          'Wrote a deterministic UART state-machine driver for the PN532 NFC controller in High-Speed UART (HSU) mode, handling wake-up sequences, ACK/NACK frames, and TFI/LCS/DCS checksum validation.',
-          'Implemented ISO14443A passive target detection and UID extraction for MIFARE Classic/Ultralight RFID cards and NFC tags with anti-collision and debounce filtering.',
-          'Integrated local flash-backed whitelist verification and host status callbacks to authorize charger sessions and restricted hardware access with sub-150 ms response latency.'
-        ]
-      }
-    ];
-
-    // Render Project Cards
-    function renderProjects(filter = 'all') {
-      const grid = document.getElementById('projects-grid');
-      const filtered = filter === 'all' 
-        ? projectsData 
-        : projectsData.filter(p => p.category === filter);
-
-      grid.innerHTML = filtered.map(project => `
-        <article 
-          onclick="openProjectModal('${project.id}')"
-          tabindex="0"
-          onkeydown="if(event.key==='Enter' || event.key===' ') { event.preventDefault(); openProjectModal('${project.id}'); }"
-          class="group cursor-pointer rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-slate-400 dark:hover:border-slate-600 p-6 shadow-xs hover:shadow-md transition-all flex flex-col justify-between focus:outline-none focus:ring-2 focus:ring-slate-900 dark:focus:ring-sky-400"
-        >
-          <div>
-            <!-- Top Badge Row -->
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <span class="font-mono text-[11px] font-semibold px-2.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
-                ${project.badge}
-              </span>
-              <span class="font-mono text-xs text-slate-400 group-hover:text-slate-900 dark:group-hover:text-sky-400 transition-colors inline-flex items-center gap-1">
-                <span>View Technical Specs</span>
-                <svg class="w-3.5 h-3.5 transform group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
-              </span>
-            </div>
-
-            <!-- Title & Subtitle -->
-            <h3 class="text-lg font-bold text-slate-950 dark:text-white group-hover:text-slate-700 dark:group-hover:text-sky-300 transition-colors">
-              ${project.title}
-            </h3>
-            <p class="font-mono text-xs text-slate-500 dark:text-slate-400 mt-1">
-              ${project.subtitle}
-            </p>
-
-            <!-- Summary -->
-            <p class="text-sm text-slate-600 dark:text-slate-400 mt-3 leading-relaxed">
-              ${project.summary}
-            </p>
-
-            <!-- Key Metrics Mini-Grid -->
-            <div class="grid grid-cols-2 gap-2.5 mt-5 pt-4 border-t border-slate-100 dark:border-slate-800">
-              ${project.metrics.map(m => `
-                <div class="bg-slate-50 dark:bg-slate-950/70 px-3 py-2 rounded-lg border border-slate-100 dark:border-slate-800/80">
-                  <span class="block font-mono text-[10px] uppercase text-slate-400">${m.label}</span>
-                  <span class="block font-mono text-xs font-semibold text-slate-800 dark:text-slate-200 mt-0.5">${m.value}</span>
-                </div>
-              `).join('')}
-            </div>
-          </div>
-
-          <!-- Footer Tags -->
-          <div class="flex flex-wrap gap-1.5 mt-5 pt-3">
-            ${project.tools.map(tool => `
-              <span class="px-2 py-0.5 rounded font-mono text-[11px] bg-slate-100/80 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300">
-                ${tool}
-              </span>
-            `).join('')}
-          </div>
-        </article>
-      `).join('');
-    }
-
-    // Filter Button Event Handling
-    document.querySelectorAll('.filter-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.filter-btn').forEach(b => {
-          b.classList.remove('active', 'bg-slate-900', 'text-white', 'dark:bg-white', 'dark:text-slate-950');
-          b.classList.add('bg-white', 'dark:bg-slate-900', 'text-slate-700', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-800');
-        });
-        btn.classList.add('active', 'bg-slate-900', 'text-white', 'dark:bg-white', 'dark:text-slate-950');
-        btn.classList.remove('bg-white', 'dark:bg-slate-900', 'text-slate-700', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-800');
-        
-        renderProjects(btn.dataset.filter);
-      });
-    });
-
-    // Project Detail Modal Controls
-    function openProjectModal(projectId) {
-      const project = projectsData.find(p => p.id === projectId);
-      if (!project) return;
-
-      const content = document.getElementById('project-modal-content');
-      content.innerHTML = `
-        <div class="pr-8">
-          <span class="inline-block font-mono text-xs font-semibold px-2.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 mb-2">
-            ${project.categoryLabel} // ${project.badge}
-          </span>
-          <h3 id="modal-project-title" class="text-xl sm:text-2xl font-bold text-slate-950 dark:text-white">
-            ${project.title}
-          </h3>
-          <p class="font-mono text-xs text-slate-500 dark:text-slate-400 mt-1">
-            ${project.subtitle}
+      <div class="modal-body" style="font-size: 0.88rem;">
+        <div style="border-bottom: 2px solid var(--border-strong); padding-bottom: 0.75rem; margin-bottom: 1rem;">
+          <h2 style="font-size: 1.5rem; font-weight: 800;">DHEERAJ KUMAR SHARMA</h2>
+          <p class="mono" style="font-size: 0.78rem; color: var(--text-muted);">
+            M.Tech in VLSI &amp; Embedded Systems, IIIT Guwahati | <a href="mailto:dheerajsharma2422@gmail.com">dheerajsharma2422@gmail.com</a> | <a href="https://github.com/dhirrajsharma" target="_blank" rel="noopener">github.com/dhirrajsharma</a> | <a href="https://www.linkedin.com/in/dhirrajsharma" target="_blank" rel="noopener">linkedin.com/in/dhirrajsharma</a>
           </p>
         </div>
 
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          ${project.metrics.map(m => `
-            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-              <span class="block font-mono text-[10px] uppercase text-slate-400">${m.label}</span>
-              <span class="block font-mono text-xs font-bold text-slate-900 dark:text-white mt-0.5">${m.value}</span>
-            </div>
-          `).join('')}
-        </div>
+        <h4>Education</h4>
+        <ul>
+          <li><strong>M.Tech in VLSI and Embedded Systems</strong> — IIIT Guwahati (2025 – 2027)</li>
+          <li><strong>B.Tech in Electronics &amp; Communication Engineering</strong> — Shri Ramswaroop Memorial College of Engineering and Management, Lucknow (2020 – 2024)</li>
+        </ul>
 
-        <div>
-          <h4 class="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">
-            Architecture &amp; Implementation Highlights
-          </h4>
-          <ul class="space-y-3 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-            ${project.architecture.map((item, idx) => `
-              <li class="flex items-start gap-3">
-                <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 mt-0.5">0${idx + 1}</span>
-                <span>${item}</span>
-              </li>
-            `).join('')}
+        <h4>Experience</h4>
+        <ul>
+          <li><strong>Embedded Firmware Engineer, WAM Electronics Pvt. Ltd. (Jul 2024 – Aug 2025):</strong> Developed embedded C firmware for STM32, ESP32, and ATmega32 across EVSE chargers (3.3 kW–22 kW), RS-485 Modbus &amp; A7670 GSM AC monitoring systems, nRF24L01 wireless temperature gateways, and PN532 NFC RFID authentication terminals.</li>
+        </ul>
+
+        <h4>Key Technical Projects</h4>
+        <ul>
+          <li><strong>9-Bit Sample-and-Hold &amp; SAR ADC (M.Tech Thesis, 180 nm CMOS):</strong> Folded-cascode OTA (&gt;60–70 dB DC gain, &gt;60° PM without compensation capacitor), 100 MHz S/H without external load cap, Schmitt trigger oscillator, non-overlapping clocks, Anderson two-rank SAR logic, and SKILL-generated 9-bit CDAC.</li>
+          <li><strong>CMOS Mixed-Signal Blocks &amp; Pipelined ADC Study:</strong> 3-bit Flash ADC, 3-bit current-steering DAC, op-amp VCO, T/H circuits in Virtuoso, and AD9253 Pipelined ADC architecture analysis.</li>
+          <li><strong>FPGA SPI Ambient Light Sensing System:</strong> Verilog HDL SPI Master FSM on Digilent Basys 3 FPGA interfacing with Pmod ALS sensor.</li>
+          <li><strong>Industrial Embedded Systems (Separate Deployments):</strong> (1) EVSE Charger Firmware (3.3–22 kW); (2) Industrial AC Monitoring &amp; Control (ESP32, Modbus RS-485, A7670 GSM); (3) nRF24L01 Wireless Temperature Gateway (STM32/ESP32, MQTT(S)); (4) PN532 NFC RFID Authentication (UART).</li>
+        </ul>
+
+        <h4>Technical Skills</h4>
+        <p style="color: var(--text-muted);">
+          <strong>EDA &amp; HDL:</strong> Cadence Virtuoso, Spectre, Cadence SKILL, Xilinx Vivado, Verilog HDL, SystemVerilog, MATLAB, LaTeX.<br>
+          <strong>Embedded &amp; Protocols:</strong> Embedded C, STM32, ESP32, ATmega32, UART, SPI, I2C, Modbus RS-485, nRF24L01 RF, MQTT(S), HTTP(S), FTP(S), Linux (RHEL 8.7, Ubuntu).
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Project Specification Details Data
+    const projectSpecs = {
+      sar_adc: {
+        domain: "ANALOG & MIXED-SIGNAL IC // M.TECH THESIS (EC 695)",
+        title: "9-Bit Sample-and-Hold & SAR ADC Architecture (180 nm CMOS)",
+        overview: "Full transistor-level design and simulation in Cadence Virtuoso (180 nm CMOS process) for a 9-bit Sample-and-Hold front-end and Successive Approximation Register (SAR) Analog-to-Digital Converter.",
+        architecture: [
+          "Core OTA: NMOS-input fully differential folded-cascode operational amplifier achieving >60–70 dB DC open-loop gain and >60° phase margin without an external compensation capacitor.",
+          "Sample-and-Hold Stage: Configured for 100 MHz sampling operation without external load capacitance, driven by a 900 mV DC common-mode bias and CMOS transmission-gate switches.",
+          "Clocking Subsystem: On-chip CMOS Schmitt trigger relaxation oscillator paired with cross-coupled non-overlapping clock generation logic to eliminate charge-sharing overlap.",
+          "SAR & DAC Subsystem: Anderson-type two-rank SAR control logic driving both an R-2R DAC and a 9-bit charge-redistribution capacitive DAC (CDAC) automated via Cadence SKILL scripting."
+        ],
+        tools: "Cadence Virtuoso, Spectre Circuit Simulator, Cadence SKILL, 180 nm CMOS PDK"
+      },
+      mixed_blocks: {
+        domain: "ANALOG & MIXED-SIGNAL IC // CONVERTER SUB-BLOCKS",
+        title: "CMOS Mixed-Signal Building Blocks & Pipelined ADC Study",
+        overview: "Design and transient/AC characterization of foundational data-converter circuits in Cadence Virtuoso alongside architectural modeling of a multi-stage pipelined ADC.",
+        architecture: [
+          "3-Bit Flash ADC: Resistor-ladder reference divider, dynamic latched comparators, and thermometer-to-binary encoder logic.",
+          "3-Bit Current-Steering DAC: Binary-weighted NMOS current sources with differential switching for high-speed current-mode conversion.",
+          "Track-and-Hold & VCO: Evaluated open-loop track-and-hold vs. flip-around sample-and-hold topologies, plus an op-amp-based Voltage-Controlled Oscillator (VCO).",
+          "Pipelined ADC Study: Architectural and stage-redundancy analysis centered on the 14-bit/12-bit AD9253 Pipelined ADC IC."
+        ],
+        tools: "Cadence Virtuoso, Spectre, MATLAB, AD9253 Architecture"
+      },
+      fpga_spi: {
+        domain: "DIGITAL VLSI & FPGA // RTL DESIGN",
+        title: "FPGA-Based SPI Ambient Light Sensing & Telemetry Controller",
+        overview: "Hardware-verified RTL implementation of a synchronous Serial Peripheral Interface (SPI) controller on a Digilent Basys 3 (Xilinx Artix-7) FPGA board.",
+        architecture: [
+          "SPI Master FSM: Custom Verilog HDL finite-state machine generating SCLK and Chip Select (CS) timing frames to sample 8-bit illuminance words from the Pmod ALS ambient light sensor.",
+          "Data Path & Display: Shift-register deserialization and real-time mapping onto the Basys 3 8-bit LED bar-graph indicator.",
+          "Verification: Verified timing diagrams in Xilinx Vivado behavioral testbenches prior to bitstream synthesis and physical hardware validation."
+        ],
+        tools: "Verilog HDL, Xilinx Vivado, Digilent Basys 3 FPGA, Pmod ALS"
+      },
+      evse: {
+        domain: "EMBEDDED SYSTEMS // POWER & CHARGING",
+        title: "EVSE Electric Vehicle Charger Firmware (3.3 kW – 22 kW)",
+        overview: "Production embedded firmware engineered at WAM Electronics Pvt. Ltd. for AC Electric Vehicle Supply Equipment (EVSE) spanning 3.3 kW single-phase up to 22 kW three-phase configurations.",
+        architecture: [
+          "Control Pilot (CP) Signaling: Generated 1 kHz PWM duty cycles to advertise available current capacity and sampled pilot voltage levels across IEC 61851 vehicle states (A, B, C, D, Fault).",
+          "Safety & Contactor Control: Implemented deterministic fault handling for over-current, under/over-voltage, ground fault detection, and relay welding checks.",
+          "Energy Metering & UI: Integrated real-time power/energy calculation and status reporting for field deployment."
+        ],
+        tools: "Embedded C, STM32 / ESP32, PWM / ADC Peripherals, Hardware Timers"
+      },
+      ac_monitor: {
+        domain: "EMBEDDED SYSTEMS // INDUSTRIAL TELEMETRY",
+        title: "Industrial AC Monitoring & Remote Control System",
+        overview: "Standalone industrial electrical monitoring and remote load-switching controller designed for field reliability over cellular networks.",
+        architecture: [
+          "Industrial Fieldbus: Implemented a robust Modbus RTU master stack over half-duplex RS-485 to poll voltage, current, power factor, and active energy registers from industrial meters.",
+          "Cellular Uplink: Integrated an A7670 4G/GSM modem via AT-command state machines for resilient packet transmission, automatic reconnection, and remote relay control.",
+          "Fault Recovery: Built hardware watchdog supervision and non-volatile configuration storage on ESP32."
+        ],
+        tools: "ESP32, Embedded C, Modbus RTU over RS-485, A7670 4G/GSM Modem"
+      },
+      wireless_gateway: {
+        domain: "EMBEDDED SYSTEMS // WIRELESS SENSOR NETWORKS",
+        title: "nRF24L01 Wireless Temperature Monitoring Gateway",
+        overview: "Multi-node wireless telemetry architecture bridging low-power STM32 sensor endpoints to cloud infrastructure via an ESP32 gateway.",
+        architecture: [
+          "Sensor Nodes (STM32): Acquired precision temperature readings and transmitted packetized payloads over SPI-interfaced 2.4 GHz nRF24L01 RF transceivers with auto-acknowledgment and retry handling.",
+          "Edge Gateway (ESP32): Aggregated multi-pipe RF packets, buffered telemetry during Wi-Fi drops, and published JSON payloads to cloud brokers over TLS-secured MQTT(S)."
+        ],
+        tools: "STM32, ESP32, nRF24L01 2.4 GHz RF, SPI, MQTT(S)"
+      },
+      nfc_auth: {
+        domain: "EMBEDDED SYSTEMS // CONTACTLESS ACCESS CONTROL",
+        title: "PN532 NFC RFID Authentication System",
+        overview: "Embedded contactless user identification and access authorization module built around the NXP PN532 13.56 MHz NFC controller.",
+        architecture: [
+          "UART Host Protocol: Wrote a non-blocking UART frame encoder/decoder handling PN532 wake-up sequences, ACK/NACK frames, checksum validation, and SAM configuration.",
+          "Credential Verification: Implemented ISO/IEC 14443A tag polling, UID extraction, local/remote whitelist lookup, and deterministic actuator/relay control."
+        ],
+        tools: "Embedded C, NXP PN532 NFC Controller, UART, ISO/IEC 14443A"
+      }
+    };
+
+    // Theme Toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const root = document.documentElement;
+    if (localStorage.getItem('dks-theme') === 'dark') {
+      root.setAttribute('data-theme', 'dark');
+      themeToggle.textContent = 'LIGHT';
+    }
+
+    themeToggle.addEventListener('click', () => {
+      const isDark = root.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        root.removeAttribute('data-theme');
+        themeToggle.textContent = 'DARK';
+        localStorage.setItem('dks-theme', 'light');
+      } else {
+        root.setAttribute('data-theme', 'dark');
+        themeToggle.textContent = 'LIGHT';
+        localStorage.setItem('dks-theme', 'dark');
+      }
+    });
+
+    // Project Filtering
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+
+        projectCards.forEach(card => {
+          if (filter === 'all' || card.dataset.category === filter) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // Project Spec Modal Logic
+    const specModal = document.getElementById('specModal');
+    const modalDomain = document.getElementById('modalDomain');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalBody = document.getElementById('modalBody');
+
+    document.querySelectorAll('.view-spec-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const data = projectSpecs[btn.dataset.project];
+        if (!data) return;
+
+        modalDomain.textContent = data.domain;
+        modalTitle.textContent = data.title;
+        modalBody.innerHTML = `
+          <p style="font-size: 0.92rem; color: var(--text-muted);">${data.overview}</p>
+          <h4 class="mono">Architecture &amp; Implementation Highlights</h4>
+          <ul>
+            ${data.architecture.map(item => `<li>${item}</li>`).join('')}
           </ul>
-        </div>
-
-        <div class="pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-4">
-          <div class="flex flex-wrap gap-1.5">
-            ${project.tools.map(t => `
-              <span class="px-2.5 py-1 rounded-md font-mono text-xs bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">${t}</span>
-            `).join('')}
+          <h4 class="mono">Tools, Hardware &amp; Protocols</h4>
+          <p class="mono" style="font-size: 0.82rem; padding: 0.65rem; background: var(--bg-alt); border: 1px solid var(--border);">${data.tools}</p>
+          <div style="margin-top: 1rem; font-size: 0.8rem;" class="mono">
+            <a href="https://github.com/dhirrajsharma" target="_blank" rel="noopener" style="text-decoration: underline;">View Repositories on GitHub (github.com/dhirrajsharma) ↗</a>
           </div>
-          <div class="flex items-center gap-2">
-            <a href="https://github.com/dhirrajsharma" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 font-mono text-xs text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-              <span>github.com/dhirrajsharma</span>
-            </a>
-            <button onclick="closeProjectModal()" class="px-4 py-2 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-950 font-medium text-xs hover:bg-slate-800 dark:hover:bg-slate-200 transition-colors">
-              Close Specification
-            </button>
-          </div>
-        </div>
-      `;
-
-      const modal = document.getElementById('project-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeProjectModal() {
-      const modal = document.getElementById('project-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-      document.body.style.overflow = '';
-    }
-
-    // Resume Modal Controls
-    function openResumeModal() {
-      const modal = document.getElementById('resume-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeResumeModal() {
-      const modal = document.getElementById('resume-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-      document.body.style.overflow = '';
-    }
-
-    // Close modals when clicking backdrop or pressing Escape
-    document.getElementById('project-modal').addEventListener('click', (e) => {
-      if (e.target.id === 'project-modal') closeProjectModal();
+        `;
+        specModal.classList.add('open');
+      });
     });
-    document.getElementById('resume-modal').addEventListener('click', (e) => {
-      if (e.target.id === 'resume-modal') closeResumeModal();
+
+    document.getElementById('closeSpecModal').addEventListener('click', () => {
+      specModal.classList.remove('open');
     });
+
+    // Resume Modal Logic
+    const resumeModal = document.getElementById('resumeModal');
+    document.getElementById('openResumeBtn').addEventListener('click', () => {
+      resumeModal.classList.add('open');
+    });
+    document.getElementById('closeResumeModal').addEventListener('click', () => {
+      resumeModal.classList.remove('open');
+    });
+
+    // Close Modals on Backdrop Click or Escape Key
+    [specModal, resumeModal].forEach(modal => {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) modal.classList.remove('open');
+      });
+    });
+
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
-        closeProjectModal();
-        closeResumeModal();
+        specModal.classList.remove('open');
+        resumeModal.classList.remove('open');
       }
     });
 
-    // Mobile Menu Toggle
-    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
-    mobileMenuBtn.addEventListener('click', () => {
-      mobileMenu.classList.toggle('hidden');
-    });
-    function closeMobileMenu() {
-      mobileMenu.classList.add('hidden');
-    }
-
-    // Light / Dark Mode Theme Toggle (Defaults to Clean Technical Light Mode)
-    const themeToggleBtn = document.getElementById('theme-toggle');
-    const htmlEl = document.documentElement;
-
-    if (localStorage.getItem('dks-theme') === 'dark') {
-      htmlEl.classList.add('dark');
-    }
-
-    themeToggleBtn.addEventListener('click', () => {
-      htmlEl.classList.toggle('dark');
-      const isDark = htmlEl.classList.contains('dark');
-      localStorage.setItem('dks-theme', isDark ? 'dark' : 'light');
+    // Copy Email Button
+    const copyEmailBtn = document.getElementById('copyEmailBtn');
+    copyEmailBtn.addEventListener('click', () => {
+      navigator.clipboard.writeText('dheerajsharma2422@gmail.com').then(() => {
+        copyEmailBtn.textContent = 'Copied!';
+        setTimeout(() => { copyEmailBtn.textContent = 'Copy'; }, 2000);
+      });
     });
 
-    // Toast Notification Helper
-    function showToast(message) {
-      const container = document.getElementById('toast-container');
-      const toast = document.createElement('div');
-      toast.className = 'pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-950 font-mono text-xs shadow-lg border border-slate-700 dark:border-slate-200 transition-all duration-300';
-      toast.innerHTML = `
-        <span class="w-2 h-2 rounded-full bg-emerald-400 dark:bg-emerald-600"></span>
-        <span>${message}</span>
-      `;
-      container.appendChild(toast);
-      setTimeout(() => {
-        toast.style.opacity = '0';
-        toast.style.transform = 'translateY(8px)';
-        setTimeout(() => toast.remove(), 300);
-      }, 3000);
-    }
+    // Contact Form Mailto Handler
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('senderName').value.trim();
+      const email = document.getElementById('senderEmail').value.trim();
+      const msg = document.getElementById('senderMsg').value.trim();
+      const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
+      const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${msg}`);
+      window.location.href = `mailto:dheerajsharma2422@gmail.com?subject=${subject}&body=${body}`;
+    });
 
-    // Clipboard Copy Helper (Uses execCommand fallback for broad iFrame/browser compatibility)
-    function copyText(text, successMsg) {
-      const textarea = document.createElement('textarea');
-      textarea.value = text;
-      textarea.style.position = 'fixed';
-      textarea.style.opacity = '0';
-      document.body.appendChild(textarea);
-      textarea.select();
-      try {
-        document.execCommand('copy');
-        showToast(successMsg || 'Copied to clipboard');
-      } catch (err) {
-        showToast('Unable to copy automatically');
-      }
-      document.body.removeChild(textarea);
-    }
-
-    // Contact Form Handler (Static GitHub Pages friendly mailto composer + feedback)
-    function handleContactSubmit(event) {
-      event.preventDefault();
-      const name = document.getElementById('sender-name').value.trim();
-      const email = document.getElementById('sender-email').value.trim();
-      const subject = document.getElementById('sender-subject').value;
-      const message = document.getElementById('sender-message').value.trim();
-
-      const body = `Name: ${name}%0D%0AEmail: ${email}%0D%0A%0D%0A${encodeURIComponent(message)}`;
-      showToast('Opening mail client with pre-filled inquiry...');
-      window.location.href = `mailto:dheerajsharma2422@gmail.com?subject=${encodeURIComponent(subject)}&body=${body}`;
-    }
-
-    // Download Standalone index.html directly for GitHub Pages deployment
-    function downloadStandaloneHTML() {
-      const docHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-      const blob = new Blob([docHtml], { type: 'text/html;charset=utf-8' });
+    // Download Clean HTML Source File for GitHub Pages
+    document.getElementById('downloadSourceBtn').addEventListener('click', () => {
+      const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: 'text/html' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
       a.download = 'index.html';
-      document.body.appendChild(a);
       a.click();
-      document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      showToast('Downloaded index.html ready for GitHub Pages!');
-    }
-
-    // Initialize Projects Grid on Load
-    document.addEventListener('DOMContentLoaded', () => {
-      renderProjects('all');
     });
   </script>
 </body>
